@@ -1,0 +1,9 @@
+backend/dataset/
+backend/__pycache__/
+__pycache__/
+*.bat
+*.doc
+*.docx
+*.docx.txt
+.git
+.vscode

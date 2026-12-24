@@ -1,0 +1,255 @@
+True_Class,Predicted_Class,Count,Pct_of_True
+Hispa (Rice),Healthy (Rice),21,35.0
+Cercospora leaf spot Gray leaf spot (Corn (maize)),Northern Leaf Blight (Corn (maize)),15,25.0
+Healthy (Cauliflower),Black Rot (Cauliflower),13,21.666666666666668
+Bacterial Leaf Spot (Pumpkin),Healthy Leaf (Pumpkin),12,20.0
+Yellow (Sugarcane),Healthy (Sugarcane),12,20.0
+Mosaic (Sugarcane),Healthy (Sugarcane),11,18.333333333333332
+Yellow (Sugarcane),RedRot (Sugarcane),11,18.333333333333332
+LeafBlast (Rice),Healthy (Rice),9,15.0
+Healthy (Rice),LeafBlast (Rice),9,15.0
+Powdery Mildew (Pumpkin),Bacterial Leaf Spot (Pumpkin),9,15.0
+Powdery Mildew (Pumpkin),Downy Mildew (Pumpkin),9,15.0
+LeafBlast (Rice),BrownSpot (Rice),9,15.0
+healthy (Soybean),"healthy (Pepper, bell)",8,13.333333333333334
+Healthy (Rice),Hispa (Rice),8,13.333333333333334
+Downy Mildew (Pumpkin),Mosaic Disease (Pumpkin),7,11.666666666666666
+RedRot (Sugarcane),Rust (Sugarcane),7,11.666666666666666
+BrownSpot (Rice),Healthy (Rice),7,11.666666666666666
+Esca (Black Measles) (Grape),Black rot (Grape),7,11.666666666666666
+Mosaic (Sugarcane),RedRot (Sugarcane),6,10.0
+Early blight (Potato),Septoria leaf spot (Tomato),6,10.0
+Early blight (Tomato),Bacterial spot (Tomato),6,10.0
+healthy (Tomato),Target Spot (Tomato),6,10.0
+Hispa (Rice),LeafBlast (Rice),6,10.0
+Bacterial spot (Peach),healthy (Peach),5,8.333333333333332
+Bacterial Blight (Cotton),Target spot (Cotton),5,8.333333333333332
+LeafBlast (Rice),Hispa (Rice),5,8.333333333333332
+Yellow (Sugarcane),Mosaic (Sugarcane),5,8.333333333333332
+healthy (Strawberry),healthy (Blueberry),5,8.333333333333332
+Spider mites Two-spotted spider mite (Tomato),Target Spot (Tomato),5,8.333333333333332
+Common rust (Corn (maize)),Northern Leaf Blight (Corn (maize)),4,6.666666666666667
+Mosaic (Sugarcane),Rust (Sugarcane),4,6.666666666666667
+Rust (Sugarcane),Mosaic (Sugarcane),4,6.666666666666667
+Septoria leaf spot (Tomato),Leaf Mold (Tomato),4,6.666666666666667
+Septoria leaf spot (Tomato),Bacterial spot (Tomato),4,6.666666666666667
+Late blight (Potato),Late blight (Tomato),4,6.666666666666667
+Algal Leaf Spot (Jackfruit),Healthy (Jackfruit),4,6.666666666666667
+Late blight (Tomato),Late blight (Potato),4,6.666666666666667
+Healthy (Sugarcane),Mosaic (Sugarcane),4,6.666666666666667
+Mosaic Disease (Pumpkin),Downy Mildew (Pumpkin),4,6.666666666666667
+Spider mites Two-spotted spider mite (Tomato),Tomato Yellow Leaf Curl Virus (Tomato),4,6.666666666666667
+healthy (Tomato),"healthy (Pepper, bell)",3,5.0
+healthy (Potato),healthy (Strawberry),3,5.0
+Target spot (Cotton),Bacterial Blight (Cotton),3,5.0
+Spider mites Two-spotted spider mite (Tomato),"healthy (Pepper, bell)",3,5.0
+healthy (Soybean),healthy (Potato),3,5.0
+Target Spot (Tomato),Leaf Mold (Tomato),3,5.0
+Early blight (Potato),"Bacterial spot (Pepper, bell)",3,5.0
+Hispa (Rice),BrownSpot (Rice),3,5.0
+Leaf scorch (Strawberry),Bacterial spot (Tomato),3,5.0
+Early blight (Tomato),Tomato mosaic virus (Tomato),3,5.0
+Healthy (Jackfruit),Healthy (Mango),3,5.0
+Target Spot (Tomato),"healthy (Pepper, bell)",3,5.0
+healthy (Potato),healthy (Blueberry),3,5.0
+Tomato mosaic virus (Tomato),Tomato Yellow Leaf Curl Virus (Tomato),3,5.0
+Early blight (Tomato),Late blight (Tomato),3,5.0
+Early blight (Tomato),Septoria leaf spot (Tomato),3,5.0
+Common rust (Corn (maize)),Cercospora leaf spot Gray leaf spot (Corn (maize)),3,5.0
+BacterialBlights (Sugarcane),RedRot (Sugarcane),3,5.0
+Bacterial Leaf Spot (Pumpkin),Powdery Mildew (Pumpkin),3,5.0
+Black rot (Grape),healthy (Grape),3,5.0
+Early blight (Tomato),Target Spot (Tomato),3,5.0
+Late blight (Potato),healthy (Potato),3,5.0
+RedRot (Sugarcane),Yellow (Sugarcane),3,5.0
+Septoria leaf spot (Tomato),Early blight (Tomato),3,5.0
+RedRot (Sugarcane),Healthy (Sugarcane),3,5.0
+Northern Leaf Blight (Corn (maize)),Cercospora leaf spot Gray leaf spot (Corn (maize)),3,5.0
+Target Spot (Tomato),Late blight (Tomato),3,5.0
+Early blight (Potato),Target Spot (Tomato),2,3.3333333333333335
+Esca (Black Measles) (Grape),"Bacterial spot (Pepper, bell)",2,3.3333333333333335
+Esca (Black Measles) (Grape),Leaf scorch (Strawberry),2,3.3333333333333335
+Leaf scorch (Strawberry),Late blight (Tomato),2,3.3333333333333335
+Rust (Sugarcane),BacterialBlights (Sugarcane),2,3.3333333333333335
+Target Spot (Tomato),Early blight (Tomato),2,3.3333333333333335
+Tomato mosaic virus (Tomato),Spider mites Two-spotted spider mite (Tomato),2,3.3333333333333335
+Target Spot (Tomato),healthy (Potato),2,3.3333333333333335
+Powdery Mildew (Pumpkin),Mosaic Disease (Pumpkin),2,3.3333333333333335
+Yellow (Sugarcane),Rust (Sugarcane),2,3.3333333333333335
+healthy (Apple),healthy (Soybean),2,3.3333333333333335
+healthy (Soybean),healthy (Cherry (including sour)),2,3.3333333333333335
+healthy (Potato),healthy (Tomato),2,3.3333333333333335
+healthy (Raspberry),healthy (Cherry (including sour)),2,3.3333333333333335
+healthy (Strawberry),Healthy (Jackfruit),2,3.3333333333333335
+healthy (Tomato),Healthy (Jackfruit),2,3.3333333333333335
+Target Spot (Tomato),healthy (Tomato),2,3.3333333333333335
+Spider mites Two-spotted spider mite (Tomato),Tomato mosaic virus (Tomato),2,3.3333333333333335
+Spider mites Two-spotted spider mite (Tomato),healthy (Potato),2,3.3333333333333335
+Target Spot (Tomato),"Bacterial spot (Pepper, bell)",2,3.3333333333333335
+Spider mites Two-spotted spider mite (Tomato),healthy (Tomato),2,3.3333333333333335
+Rust (Sugarcane),Yellow (Sugarcane),2,3.3333333333333335
+healthy (Corn (maize)),Healthy (Sugarcane),2,3.3333333333333335
+Unknown Disease,Rust (Sugarcane),2,2.666666666666667
+Unknown Disease,Bacterial Blight (Cotton),2,2.666666666666667
+Spider mites Two-spotted spider mite (Tomato),Leaf Mold (Tomato),2,3.3333333333333335
+Tomato mosaic virus (Tomato),Leaf Mold (Tomato),2,3.3333333333333335
+BacterialBlights (Sugarcane),Healthy (Sugarcane),2,3.3333333333333335
+Bacterial spot (Peach),Haunglongbing (Citrus greening) (Orange),2,3.3333333333333335
+"Bacterial spot (Pepper, bell)","healthy (Pepper, bell)",2,3.3333333333333335
+"Bacterial spot (Pepper, bell)",Haunglongbing (Citrus greening) (Orange),2,3.3333333333333335
+BrownSpot (Rice),LeafBlast (Rice),2,3.3333333333333335
+Downy Mildew (Pumpkin),Powdery Mildew (Pumpkin),2,3.3333333333333335
+Late blight (Potato),"Bacterial spot (Pepper, bell)",2,3.3333333333333335
+Apple scab (Apple),Bacterial spot (Peach),2,3.3333333333333335
+Late blight (Tomato),Early blight (Tomato),2,3.3333333333333335
+Early blight (Potato),Late blight (Potato),2,3.3333333333333335
+Early blight (Tomato),Leaf Mold (Tomato),2,3.3333333333333335
+Leaf Mold (Tomato),Septoria leaf spot (Tomato),2,3.3333333333333335
+Apple scab (Apple),healthy (Corn (maize)),2,3.3333333333333335
+Healthy Leaf (Pumpkin),Bacterial Leaf Spot (Pumpkin),2,3.3333333333333335
+Black Spot (Jackfruit),Healthy (Mango),1,1.6666666666666667
+Cedar apple rust (Apple),Northern Leaf Blight (Corn (maize)),1,1.6666666666666667
+Common rust (Corn (maize)),healthy (Corn (maize)),1,1.6666666666666667
+Die Back (Mango),Black Spot (Jackfruit),1,1.6666666666666667
+Cercospora leaf spot Gray leaf spot (Corn (maize)),Healthy (Sugarcane),1,1.6666666666666667
+BrownSpot (Rice),Hispa (Rice),1,1.6666666666666667
+Cedar apple rust (Apple),Anthracnose (Mango),1,1.6666666666666667
+Cedar apple rust (Apple),Apple scab (Apple),1,1.6666666666666667
+Cedar apple rust (Apple),Haunglongbing (Citrus greening) (Orange),1,1.6666666666666667
+Apple scab (Apple),Black rot (Grape),1,1.6666666666666667
+Apple scab (Apple),healthy (Peach),1,1.6666666666666667
+Apple scab (Apple),healthy (Apple),1,1.6666666666666667
+Apple scab (Apple),Powdery mildew (Cherry (including sour)),1,1.6666666666666667
+Apple scab (Apple),Leaf Mold (Tomato),1,1.6666666666666667
+Apple scab (Apple),Bacterial Canker (Mango),1,1.6666666666666667
+Aphids (Cotton),Cedar apple rust (Apple),1,1.6666666666666667
+Anthracnose (Mango),Gall Midge (Mango),1,1.6666666666666667
+Apple scab (Apple),Cercospora leaf spot Gray leaf spot (Corn (maize)),1,1.6666666666666667
+Leaf blight (Isariopsis Leaf Spot) (Grape),Target Spot (Tomato),1,1.6666666666666667
+Leaf blight (Isariopsis Leaf Spot) (Grape),Septoria leaf spot (Tomato),1,1.6666666666666667
+Leaf blight (Isariopsis Leaf Spot) (Grape),healthy (Grape),1,1.6666666666666667
+Leaf Mold (Tomato),Tomato mosaic virus (Tomato),1,1.6666666666666667
+Leaf Mold (Tomato),healthy (Apple),1,1.6666666666666667
+Leaf Mold (Tomato),healthy (Tomato),1,1.6666666666666667
+Leaf blight (Isariopsis Leaf Spot) (Grape),"Bacterial spot (Pepper, bell)",1,1.6666666666666667
+Leaf blight (Isariopsis Leaf Spot) (Grape),Black rot (Grape),1,1.6666666666666667
+Leaf Mold (Tomato),Cedar apple rust (Apple),1,1.6666666666666667
+Leaf Mold (Tomato),Late blight (Tomato),1,1.6666666666666667
+Late blight (Potato),Leaf Mold (Tomato),1,1.6666666666666667
+Late blight (Potato),"healthy (Pepper, bell)",1,1.6666666666666667
+Late blight (Tomato),Leaf Mold (Tomato),1,1.6666666666666667
+Late blight (Tomato),Target spot (Cotton),1,1.6666666666666667
+Late blight (Tomato),Tomato Yellow Leaf Curl Virus (Tomato),1,1.6666666666666667
+Leaf Mold (Tomato),Bacterial spot (Tomato),1,1.6666666666666667
+Healthy Leaf (Pumpkin),Downy Mildew (Pumpkin),1,1.6666666666666667
+Esca (Black Measles) (Grape),Leaf Mold (Tomato),1,1.6666666666666667
+Early blight (Tomato),"Bacterial spot (Pepper, bell)",1,1.6666666666666667
+Early blight (Tomato),Late blight (Potato),1,1.6666666666666667
+Early blight (Potato),Leaf Mold (Tomato),1,1.6666666666666667
+Early blight (Potato),Early blight (Tomato),1,1.6666666666666667
+Early blight (Potato),healthy (Potato),1,1.6666666666666667
+Early blight (Potato),healthy (Tomato),1,1.6666666666666667
+Esca (Black Measles) (Grape),Target Spot (Tomato),1,1.6666666666666667
+Healthy (Sugarcane),BacterialBlights (Sugarcane),1,1.6666666666666667
+Early blight (Tomato),"healthy (Pepper, bell)",1,1.6666666666666667
+Early blight (Tomato),healthy (Cherry (including sour)),1,1.6666666666666667
+Healthy (Rice),BrownSpot (Rice),1,1.6666666666666667
+Healthy (Sugarcane),Rust (Sugarcane),1,1.6666666666666667
+Healthy (Sugarcane),RedRot (Sugarcane),1,1.6666666666666667
+Algal Leaf Spot (Jackfruit),Healthy (Mango),1,1.6666666666666667
+"Bacterial spot (Pepper, bell)",Spider mites Two-spotted spider mite (Tomato),1,1.6666666666666667
+"Bacterial spot (Pepper, bell)",Leaf Mold (Tomato),1,1.6666666666666667
+"Bacterial spot (Pepper, bell)",Bacterial spot (Peach),1,1.6666666666666667
+"Bacterial spot (Pepper, bell)",Black rot (Apple),1,1.6666666666666667
+"Bacterial spot (Pepper, bell)",Bacterial Blight (Cotton),1,1.6666666666666667
+Bacterial spot (Peach),Anthracnose (Mango),1,1.6666666666666667
+Bacterial spot (Peach),Bacterial spot (Tomato),1,1.6666666666666667
+Bacterial spot (Peach),Early blight (Potato),1,1.6666666666666667
+Bacterial Leaf Spot (Pumpkin),Downy Mildew (Pumpkin),1,1.6666666666666667
+Aphids (Cotton),Healthy (Cotton),1,1.6666666666666667
+Bacterial spot (Tomato),Early blight (Tomato),1,1.6666666666666667
+Bacterial spot (Tomato),Black rot (Apple),1,1.6666666666666667
+Bacterial spot (Tomato),"healthy (Pepper, bell)",1,1.6666666666666667
+BacterialBlights (Sugarcane),Mosaic (Sugarcane),1,1.6666666666666667
+Black Rot (Cauliflower),Healthy (Cauliflower),1,1.6666666666666667
+Black Spot (Jackfruit),Gall Midge (Mango),1,1.6666666666666667
+Black rot (Grape),Septoria leaf spot (Tomato),1,1.6666666666666667
+Black rot (Grape),Esca (Black Measles) (Grape),1,1.6666666666666667
+Black rot (Grape),Black rot (Apple),1,1.6666666666666667
+Black rot (Apple),healthy (Peach),1,1.6666666666666667
+Black rot (Apple),healthy (Cherry (including sour)),1,1.6666666666666667
+Black rot (Apple),Healthy (Jackfruit),1,1.6666666666666667
+Black rot (Apple),Early blight (Potato),1,1.6666666666666667
+Septoria leaf spot (Tomato),Powdery Mildew (Cotton),1,1.6666666666666667
+Mosaic Disease (Pumpkin),Healthy Leaf (Pumpkin),1,1.6666666666666667
+Mosaic Disease (Pumpkin),Bacterial Leaf Spot (Pumpkin),1,1.6666666666666667
+Northern Leaf Blight (Corn (maize)),Late blight (Tomato),1,1.6666666666666667
+Septoria leaf spot (Tomato),Target Spot (Tomato),1,1.6666666666666667
+Septoria leaf spot (Tomato),Late blight (Potato),1,1.6666666666666667
+Rust (Sugarcane),RedRot (Sugarcane),1,1.6666666666666667
+Powdery Mildew (Mango),Bacterial Blight (Cotton),1,1.6666666666666667
+Septoria leaf spot (Tomato),Late blight (Tomato),1,1.6666666666666667
+Tomato Yellow Leaf Curl Virus (Tomato),Spider mites Two-spotted spider mite (Tomato),1,1.6666666666666667
+Tomato Yellow Leaf Curl Virus (Tomato),Tomato mosaic virus (Tomato),1,1.6666666666666667
+Tomato Yellow Leaf Curl Virus (Tomato),Early blight (Tomato),1,1.6666666666666667
+Tomato Yellow Leaf Curl Virus (Tomato),Leaf Mold (Tomato),1,1.6666666666666667
+Tomato Yellow Leaf Curl Virus (Tomato),Cedar apple rust (Apple),1,1.6666666666666667
+Target spot (Cotton),Unknown Disease,1,1.6666666666666667
+Target spot (Cotton),Healthy (Cotton),1,1.6666666666666667
+Target spot (Cotton),Mosaic Disease (Pumpkin),1,1.6666666666666667
+Target Spot (Tomato),Tomato Yellow Leaf Curl Virus (Tomato),1,1.6666666666666667
+Target Spot (Tomato),Septoria leaf spot (Tomato),1,1.6666666666666667
+Sooty Mould (Mango),Healthy (Mango),1,1.6666666666666667
+Spider mites Two-spotted spider mite (Tomato),Late blight (Potato),1,1.6666666666666667
+Septoria leaf spot (Tomato),healthy (Strawberry),1,1.6666666666666667
+Septoria leaf spot (Tomato),healthy (Tomato),1,1.6666666666666667
+Target Spot (Tomato),Bacterial spot (Tomato),1,1.6666666666666667
+Septoria leaf spot (Tomato),Tomato Yellow Leaf Curl Virus (Tomato),1,1.6666666666666667
+Mosaic (Sugarcane),Yellow (Sugarcane),1,1.6666666666666667
+Powdery Mildew (Pumpkin),Healthy Leaf (Pumpkin),1,1.6666666666666667
+Powdery Mildew (Cotton),Aphids (Cotton),1,1.6666666666666667
+Powdery Mildew (Cotton),healthy (Tomato),1,1.6666666666666667
+Northern Leaf Blight (Corn (maize)),Rust (Sugarcane),1,1.6666666666666667
+Unknown Disease,Tomato Yellow Leaf Curl Virus (Tomato),1,1.3333333333333335
+healthy (Apple),healthy (Peach),1,1.6666666666666667
+healthy (Apple),healthy (Blueberry),1,1.6666666666666667
+healthy (Apple),Haunglongbing (Citrus greening) (Orange),1,1.6666666666666667
+Unknown Disease,BrownSpot (Rice),1,1.3333333333333335
+Unknown Disease,Healthy (Jackfruit),1,1.3333333333333335
+Unknown Disease,Aphids (Cotton),1,1.3333333333333335
+Tomato mosaic virus (Tomato),Unknown Disease,1,1.6666666666666667
+Unknown Disease,Target spot (Cotton),1,1.3333333333333335
+Unknown Disease,Black Rot (Cauliflower),1,1.3333333333333335
+Tomato mosaic virus (Tomato),healthy (Raspberry),1,1.6666666666666667
+healthy (Potato),Unknown Disease,1,1.6666666666666667
+"healthy (Pepper, bell)",healthy (Soybean),1,1.6666666666666667
+healthy (Peach),Healthy (Jackfruit),1,1.6666666666666667
+healthy (Grape),healthy (Strawberry),1,1.6666666666666667
+healthy (Grape),"healthy (Pepper, bell)",1,1.6666666666666667
+healthy (Grape),healthy (Corn (maize)),1,1.6666666666666667
+healthy (Corn (maize)),RedRot (Sugarcane),1,1.6666666666666667
+healthy (Cherry (including sour)),healthy (Apple),1,1.6666666666666667
+healthy (Apple),healthy (Grape),1,1.6666666666666667
+healthy (Blueberry),Healthy (Jackfruit),1,1.6666666666666667
+healthy (Blueberry),Haunglongbing (Citrus greening) (Orange),1,1.6666666666666667
+healthy (Apple),"healthy (Pepper, bell)",1,1.6666666666666667
+healthy (Raspberry),Tomato mosaic virus (Tomato),1,1.6666666666666667
+healthy (Potato),healthy (Soybean),1,1.6666666666666667
+healthy (Potato),"healthy (Pepper, bell)",1,1.6666666666666667
+healthy (Potato),healthy (Cherry (including sour)),1,1.6666666666666667
+healthy (Soybean),Bacterial spot (Tomato),1,1.6666666666666667
+healthy (Raspberry),healthy (Corn (maize)),1,1.6666666666666667
+healthy (Raspberry),healthy (Strawberry),1,1.6666666666666667
+healthy (Soybean),Algal Leaf Spot (Jackfruit),1,1.6666666666666667
+healthy (Potato),healthy (Raspberry),1,1.6666666666666667
+healthy (Strawberry),Septoria leaf spot (Tomato),1,1.6666666666666667
+healthy (Strawberry),Powdery mildew (Cherry (including sour)),1,1.6666666666666667
+healthy (Strawberry),Haunglongbing (Citrus greening) (Orange),1,1.6666666666666667
+healthy (Strawberry),"healthy (Pepper, bell)",1,1.6666666666666667
+healthy (Strawberry),healthy (Corn (maize)),1,1.6666666666666667
+healthy (Strawberry),healthy (Cherry (including sour)),1,1.6666666666666667
+healthy (Strawberry),healthy (Tomato),1,1.6666666666666667
+healthy (Tomato),Tomato mosaic virus (Tomato),1,1.6666666666666667
+healthy (Tomato),Unknown Disease,1,1.6666666666666667
+healthy (Tomato),Yellow (Sugarcane),1,1.6666666666666667
+healthy (Tomato),healthy (Blueberry),1,1.6666666666666667

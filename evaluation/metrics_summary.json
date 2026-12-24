@@ -1,0 +1,169 @@
+{
+    "model_name": "plantguard_efficientnet.pth",
+    "architecture": "EfficientNet-B0",
+    "num_classes": 71,
+    "evaluation_dataset": "backend/dataset/val",
+    "total_validation_images": 4275,
+    "metrics": {
+        "validation_loss": 0.4265569620095847,
+        "validation_accuracy": 0.8603508771929824,
+        "macro_precision": 0.8669910841415243,
+        "macro_recall": 0.8603286384976526,
+        "macro_f1": 0.8590679668179516,
+        "weighted_precision": 0.8672543750235093,
+        "weighted_recall": 0.8603508771929824,
+        "weighted_f1": 0.8592213345757055,
+        "mean_confidence": 0.8306503891944885
+    },
+    "class_imbalance": {
+        "min_support": 60,
+        "max_support": 75,
+        "mean_support": 60.2112676056338,
+        "std_support": 1.767591605353681,
+        "is_balanced": true
+    },
+    "top_10_best_classes": [
+        {
+            "Class_Name": "Cutting Weevil (Mango)",
+            "Precision": 1.0,
+            "Recall": 1.0,
+            "F1_Score": 1.0,
+            "Support": 60
+        },
+        {
+            "Class_Name": "Bacterial Canker (Mango)",
+            "Precision": 0.9836065573770492,
+            "Recall": 1.0,
+            "F1_Score": 0.9917355371900827,
+            "Support": 60
+        },
+        {
+            "Class_Name": "Die Back (Mango)",
+            "Precision": 1.0,
+            "Recall": 0.9833333333333333,
+            "F1_Score": 0.9915966386554622,
+            "Support": 60
+        },
+        {
+            "Class_Name": "Powdery Mildew (Mango)",
+            "Precision": 1.0,
+            "Recall": 0.9833333333333333,
+            "F1_Score": 0.9915966386554622,
+            "Support": 60
+        },
+        {
+            "Class_Name": "Sooty Mould (Mango)",
+            "Precision": 1.0,
+            "Recall": 0.9833333333333333,
+            "F1_Score": 0.9915966386554622,
+            "Support": 60
+        },
+        {
+            "Class_Name": "Powdery mildew (Cherry (including sour))",
+            "Precision": 0.967741935483871,
+            "Recall": 1.0,
+            "F1_Score": 0.9836065573770492,
+            "Support": 60
+        },
+        {
+            "Class_Name": "Healthy (Cotton)",
+            "Precision": 0.967741935483871,
+            "Recall": 1.0,
+            "F1_Score": 0.9836065573770492,
+            "Support": 60
+        },
+        {
+            "Class_Name": "Gall Midge (Mango)",
+            "Precision": 0.967741935483871,
+            "Recall": 1.0,
+            "F1_Score": 0.9836065573770492,
+            "Support": 60
+        },
+        {
+            "Class_Name": "Anthracnose (Mango)",
+            "Precision": 0.9672131147540983,
+            "Recall": 0.9833333333333333,
+            "F1_Score": 0.9752066115702479,
+            "Support": 60
+        },
+        {
+            "Class_Name": "Powdery Mildew (Cotton)",
+            "Precision": 0.9830508474576272,
+            "Recall": 0.9666666666666667,
+            "F1_Score": 0.9747899159663865,
+            "Support": 60
+        }
+    ],
+    "top_10_struggling_classes": [
+        {
+            "Class_Name": "Hispa (Rice)",
+            "Precision": 0.6818181818181818,
+            "Recall": 0.5,
+            "F1_Score": 0.5769230769230769,
+            "Support": 60
+        },
+        {
+            "Class_Name": "Healthy (Rice)",
+            "Precision": 0.5316455696202531,
+            "Recall": 0.7,
+            "F1_Score": 0.60431654676259,
+            "Support": 60
+        },
+        {
+            "Class_Name": "Yellow (Sugarcane)",
+            "Precision": 0.8108108108108109,
+            "Recall": 0.5,
+            "F1_Score": 0.6185567010309279,
+            "Support": 60
+        },
+        {
+            "Class_Name": "LeafBlast (Rice)",
+            "Precision": 0.6851851851851852,
+            "Recall": 0.6166666666666667,
+            "F1_Score": 0.6491228070175439,
+            "Support": 60
+        },
+        {
+            "Class_Name": "Target Spot (Tomato)",
+            "Precision": 0.6779661016949152,
+            "Recall": 0.6666666666666666,
+            "F1_Score": 0.6722689075630253,
+            "Support": 60
+        },
+        {
+            "Class_Name": "Mosaic (Sugarcane)",
+            "Precision": 0.7307692307692307,
+            "Recall": 0.6333333333333333,
+            "F1_Score": 0.6785714285714286,
+            "Support": 60
+        },
+        {
+            "Class_Name": "Early blight (Tomato)",
+            "Precision": 0.782608695652174,
+            "Recall": 0.6,
+            "F1_Score": 0.6792452830188679,
+            "Support": 60
+        },
+        {
+            "Class_Name": "Septoria leaf spot (Tomato)",
+            "Precision": 0.7368421052631579,
+            "Recall": 0.7,
+            "F1_Score": 0.717948717948718,
+            "Support": 60
+        },
+        {
+            "Class_Name": "RedRot (Sugarcane)",
+            "Precision": 0.6714285714285714,
+            "Recall": 0.7833333333333333,
+            "F1_Score": 0.7230769230769231,
+            "Support": 60
+        },
+        {
+            "Class_Name": "Healthy (Sugarcane)",
+            "Precision": 0.6309523809523809,
+            "Recall": 0.8833333333333333,
+            "F1_Score": 0.7361111111111112,
+            "Support": 60
+        }
+    ]
+}

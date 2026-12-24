@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Frequently Asked Questions - PlantGuard AI</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="/static/css/style.css?v=2.4">
+</head>
+<body>
+    <!-- Global Navigation -->
+    <nav class="navbar">
+        <a href="home.html#home" class="nav-brand nav-link" data-target="home">
+            <i class="fas fa-leaf"></i>
+            <span>PlantGuard AI</span>
+        </a>
+        <div class="burger" id="burgerBtn">
+            <div></div><div></div><div></div>
+        </div>
+        <div class="nav-links" id="navLinks">
+            <a href="home.html#home" class="nav-link" data-target="home"><i class="fas fa-home"></i> Home</a>
+            <a href="home.html#howitworks" class="nav-link" data-target="howitworks"><i class="fas fa-cogs"></i> How It Works</a>
+            <a href="home.html#workspace" class="nav-link" data-target="workspace"><i class="fas fa-microscope"></i> Workspace</a>
+            <a href="home.html#about" class="nav-link" data-target="about"><i class="fas fa-info-circle"></i> About</a>
+            <a href="home.html#faq" class="nav-link active" data-target="faq"><i class="fas fa-question-circle"></i> FAQ</a>
+            <a href="home.html#contact" class="nav-link" data-target="contact"><i class="fas fa-envelope"></i> Contact</a>
+        </div>
+    </nav>
+
+    <!-- Page Content Container -->
+    <main id="pageContainer" class="page-fade-in">
+        <div class="faq-wrapper">
+            <div class="faq-container">
+                <div class="faq-header">
+                    <div class="section-badge" style="margin-bottom: 12px;"><i class="fas fa-question-circle"></i> Help &amp; FAQs</div>
+                    <h1>Frequently Asked Questions</h1>
+                    <p>Everything you need to know about PlantGuard AI detection and plant health diagnostics.</p>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question"><i class="fas fa-check-circle"></i> How accurate is the AI detection?</div>
+                    <div class="faq-answer">Our EfficientNetB0 deep learning model has been fine-tuned on 28,500+ images and achieves high accuracy across 71 supported disease classes. For optimal results, ensure clear, well-lit, isolated leaves are captured.</div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question"><i class="fas fa-leaf"></i> Which plants and crops are supported?</div>
+                    <div class="faq-answer">We support 38+ crop species including Tomato, Potato, Apple, Corn, Grape, Citrus (Lemon/Orange/Kinnow), Bell Pepper, Peach, and Strawberry.</div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question"><i class="fas fa-wifi"></i> Do I need an internet connection to run detection?</div>
+                    <div class="faq-answer">Yes, an active connection is required to communicate with your local or cloud Flask backend REST API, where neural network inference runs.</div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question"><i class="fas fa-shield-alt"></i> Are my uploaded crop photos private?</div>
+                    <div class="faq-answer">Yes. Your uploaded images are processed securely and are not stored permanently. Once the scan is completed, the uploaded image is automatically deleted. No scan history or images are stored in a database.</div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 <strong>PlantGuard AI</strong> &bull; AI-Based Plant Disease Detection System</p>
+        <p class="footer-sub">Powered by EfficientNetB0 Deep Learning &amp; 71-Class Multi-Crop Disease Dataset</p>
+    </footer>
+
+    <script src="/static/js/script.js?v=2.4"></script>
+</body>
+</html>

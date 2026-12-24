@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Support - PlantGuard AI</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="/static/css/style.css?v=2.4">
+</head>
+
+<body>
+    <!-- Global Navigation -->
+    <nav class="navbar">
+        <a href="home.html#home" class="nav-brand nav-link" data-target="home">
+            <i class="fas fa-leaf"></i>
+            <span>PlantGuard AI</span>
+        </a>
+        <div class="burger" id="burgerBtn">
+            <div></div>
+            <div></div>
+            <div></div>
+        </div>
+        <div class="nav-links" id="navLinks">
+            <a href="home.html#home" class="nav-link" data-target="home"><i class="fas fa-home"></i> Home</a>
+            <a href="home.html#howitworks" class="nav-link" data-target="howitworks"><i class="fas fa-cogs"></i> How It
+                Works</a>
+            <a href="home.html#workspace" class="nav-link" data-target="workspace"><i class="fas fa-microscope"></i>
+                Workspace</a>
+            <a href="home.html#about" class="nav-link" data-target="about"><i class="fas fa-info-circle"></i> About</a>
+            <a href="home.html#faq" class="nav-link" data-target="faq"><i class="fas fa-question-circle"></i> FAQ</a>
+            <a href="home.html#contact" class="nav-link active" data-target="contact"><i class="fas fa-envelope"></i>
+                Contact</a>
+        </div>
+    </nav>
+
+    <!-- Page Content Container -->
+    <main id="pageContainer" class="page-fade-in">
+        <div class="contact-wrapper">
+            <div class="contact-container">
+                <div class="contact-header">
+                    <div class="section-badge" style="margin-bottom: 12px;"><i class="fas fa-envelope"></i> Get in Touch
+                    </div>
+                    <h1>Contact Us</h1>
+                    <p>Have questions, need agronomic support, or want to suggest new plant diseases? Send us a message.
+                    </p>
+                </div>
+
+                <form id="contactForm">
+                    <div class="form-group">
+                        <label for="userName"><i class="fas fa-user"
+                                style="color: var(--primary); margin-right: 6px;"></i> Full Name</label>
+                        <input type="text" id="userName" name="name" required placeholder="Enter your full name"
+                            spellcheck="false" autocomplete="name">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="userEmail"><i class="fas fa-at"
+                                style="color: var(--primary); margin-right: 6px;"></i> Email Address</label>
+                        <input type="email" id="userEmail" name="email" required placeholder="Enter your email address"
+                            spellcheck="false" autocomplete="email">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="userMsg"><i class="fas fa-comment-dots"
+                                style="color: var(--primary); margin-right: 6px;"></i> Message</label>
+                        <textarea id="userMsg" name="message" rows="5" required
+                            placeholder="Write your message, feedback, or inquiry here..."
+                            spellcheck="false"></textarea>
+                    </div>
+
+                    <button type="submit" id="submitBtn" class="submit-btn">
+                        <i class="fas fa-paper-plane"></i> Dispatch Message
+                    </button>
+                </form>
+
+                <div id="formSuccessMsg" style="display:none; text-align:center; padding:30px 10px;">
+                    <i class="fas fa-check-circle"
+                        style="font-size:52px; color:#22c55e; margin-bottom:15px; display:block;"></i>
+                    <h3 style="color:#16a34a; font-size:22px; font-weight:800; margin-bottom:8px;">Dispatch Message
+                        Successfully!</h3>
+                    <p style="color:#64748b; font-size:15px;">Thank you for reaching out. Our agricultural AI team will
+                        respond shortly.</p>
+                </div>
+
+                <div id="formErrorMsg"
+                    style="display:none; color:#ef4444; text-align:center; margin-top:15px; font-weight:600; font-size:14px; background:#fef2f2; border:1px solid #fecaca; padding:12px; border-radius:10px;">
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 <strong>PlantGuard AI</strong> &bull; AI-Based Plant Disease Detection System</p>
+        <p class="footer-sub">Powered by EfficientNetB0 Deep Learning &amp; 71-Class Multi-Crop Disease Dataset</p>
+    </footer>
+
+    <script src="/static/js/script.js?v=2.4"></script>
+</body>
+
+</html>

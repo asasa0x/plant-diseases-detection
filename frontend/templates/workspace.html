@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diagnostic Workspace - PlantGuard AI</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="/static/css/style.css?v=2.4">
+</head>
+<body>
+    <!-- Global Navigation -->
+    <nav class="navbar">
+        <a href="home.html#home" class="nav-brand nav-link" data-target="home">
+            <i class="fas fa-leaf"></i>
+            <span>PlantGuard AI</span>
+        </a>
+        <div class="burger" id="burgerBtn">
+            <div></div><div></div><div></div>
+        </div>
+        <div class="nav-links" id="navLinks">
+            <a href="home.html#home" class="nav-link" data-target="home"><i class="fas fa-home"></i> Home</a>
+            <a href="home.html#howitworks" class="nav-link" data-target="howitworks"><i class="fas fa-cogs"></i> How It Works</a>
+            <a href="home.html#workspace" class="nav-link active" data-target="workspace"><i class="fas fa-microscope"></i> Workspace</a>
+            <a href="home.html#about" class="nav-link" data-target="about"><i class="fas fa-info-circle"></i> About</a>
+            <a href="home.html#faq" class="nav-link" data-target="faq"><i class="fas fa-question-circle"></i> FAQ</a>
+            <a href="home.html#contact" class="nav-link" data-target="contact"><i class="fas fa-envelope"></i> Contact</a>
+        </div>
+    </nav>
+
+    <!-- Page Content Container -->
+    <main id="pageContainer" class="page-fade-in" style="flex: 1; padding-bottom: 60px;">
+        <div class="container" style="max-width: 1200px; margin: 0 auto; padding: 0 20px;">
+            <!-- Top Page Header -->
+            <div class="page-header">
+                <div class="section-badge"><i class="fas fa-microscope"></i> AI Diagnostic Engine</div>
+                <h1>Plant Disease AI Diagnostic Workspace</h1>
+                <p>Upload or drag &amp; drop any crop leaf image below for instant deep learning disease detection and treatment recommendations.</p>
+            </div>
+
+            <!-- Upload Section -->
+            <section class="upload-section">
+                <!-- Upload Dropzone Card -->
+                <div class="upload-card" id="dropZone" style="text-align:center; cursor:pointer;">
+                    <div class="upload-icon">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                    </div>
+                    <h2>Upload a Plant or Crop Leaf</h2>
+                    <p style="color:#64748b; font-size:15px; margin-bottom:8px;">Click or Drag &amp; Drop a Plant Leaf Image Here</p>
+                    <p class="file-hint">Supported Formats: JPG, PNG, JPEG, WEBP &bull; Max 16MB</p>
+                    <input type="file" id="file" accept="image/*" hidden>
+                    <button class="btn-primary" id="browseBtn">
+                        <i class="fas fa-folder-open"></i> Browse Files
+                    </button>
+                </div>
+
+                <!-- Image Preview Card -->
+                <div class="preview-card hidden" id="previewCard">
+                    <div class="preview-image-container">
+                        <img id="previewImg" src="" alt="Uploaded Leaf Preview">
+                    </div>
+                    <div class="preview-actions">
+                        <button class="btn-secondary" id="changeBtn">
+                            <i class="fas fa-sync-alt"></i> Change Image
+                        </button>
+                        <button class="btn-primary" id="analyzeBtn">
+                            <i class="fas fa-bolt"></i> Analyze Plant
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Loading Spinner Section -->
+            <section class="loading-section hidden" id="loadingSection">
+                <div class="loader">
+                    <i class="fas fa-leaf leaf-spinner"></i>
+                    <p style="font-weight: 600; font-size: 18px; color:#16a34a; margin-bottom:16px;">Running AI plant disease analysis across 71+ disease categories...</p>
+                    <div class="progress-bar">
+                        <div class="progress-fill"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Diagnostic Result Section -->
+            <section class="result-section hidden" id="resultSection">
+                <div class="result-header">
+                    <h2 style="font-size: 28px;"><i class="fas fa-clipboard-check" style="color:#22c55e;"></i> Plant Diagnostic Results</h2>
+                </div>
+
+                <div class="workspace-layout">
+                    <!-- Left Column: 2 Cards -->
+                    <div style="display: flex; flex-direction: column; gap: 20px;">
+                        <div class="result-card">
+                            <div class="result-icon"><i class="fas fa-heartbeat"></i></div>
+                            <h3>Status</h3>
+                            <div class="result-value" id="status">&#8212;</div>
+                        </div>
+                        <div class="result-card">
+                            <div class="result-icon"><i class="fas fa-seedling"></i></div>
+                            <h3>Crop</h3>
+                            <div class="result-value" id="crop">&#8212;</div>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: 2 Cards -->
+                    <div style="display: flex; flex-direction: column; gap: 20px;">
+                        <div class="result-card">
+                            <div class="result-icon"><i class="fas fa-virus"></i></div>
+                            <h3>Disease</h3>
+                            <div class="result-value" id="disease">&#8212;</div>
+                        </div>
+                        <div class="result-card">
+                            <div class="result-icon"><i class="fas fa-chart-line"></i></div>
+                            <h3>Confidence</h3>
+                            <div class="result-value" id="confidence">&#8212;</div>
+                            <div class="confidence-bar">
+                                <div class="confidence-fill" id="confidenceFill"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="treatment-card">
+                    <h3><i class="fas fa-medkit"></i> Actionable Treatment Recommendation</h3>
+                    <p id="treatmentValue" style="font-size: 15.5px; line-height: 1.65; color: #334155;">&#8212;</p>
+                </div>
+
+                <div class="top-predictions-card hidden" id="topPredictionsCard">
+                    <h3 style="margin-bottom: 15px;"><i class="fas fa-list-ol" style="color:#22c55e;"></i> Probabilistic Top Predictions</h3>
+                    <div id="topPredictionsList"></div>
+                </div>
+
+                <div style="text-align: center; margin-top: 30px; display: flex; gap: 15px; justify-content: center; flex-wrap: wrap;">
+                    <button class="btn-primary" id="newAnalysisBtn">
+                        <i class="fas fa-plus"></i> Perform New Scan
+                    </button>
+                    <a href="howitworks.html" class="btn-secondary">
+                        <i class="fas fa-cogs"></i> View How It Works
+                    </a>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 <strong>PlantGuard AI</strong> &bull; AI-Based Plant Disease Detection System</p>
+        <p class="footer-sub">Powered by EfficientNetB0 Deep Learning &amp; 71-Class Multi-Crop Disease Dataset</p>
+    </footer>
+
+    <script src="/static/js/script.js?v=2.4"></script>
+</body>
+</html>

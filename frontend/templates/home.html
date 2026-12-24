@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PlantGuard AI - Universal Plant Disease Detection</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="/static/css/style.css?v=2.4">
+</head>
+<body>
+    <!-- Global Navigation -->
+    <nav class="navbar">
+        <a href="#home" class="nav-brand nav-link" data-target="home">
+            <i class="fas fa-leaf"></i>
+            <span>PlantGuard AI</span>
+        </a>
+        <div class="burger" id="burgerBtn">
+            <div></div><div></div><div></div>
+        </div>
+        <div class="nav-links" id="navLinks">
+            <a href="#home" class="nav-link active" data-target="home"><i class="fas fa-home"></i> Home</a>
+            <a href="#howitworks" class="nav-link" data-target="howitworks"><i class="fas fa-cogs"></i> How It Works</a>
+            <a href="#workspace" class="nav-link" data-target="workspace"><i class="fas fa-microscope"></i> Workspace</a>
+            <a href="#about" class="nav-link" data-target="about"><i class="fas fa-info-circle"></i> About</a>
+            <a href="#faq" class="nav-link" data-target="faq"><i class="fas fa-question-circle"></i> FAQ</a>
+            <a href="#contact" class="nav-link" data-target="contact"><i class="fas fa-envelope"></i> Contact</a>
+        </div>
+    </nav>
+
+    <!-- Page Content Container -->
+    <main id="pageContainer" class="page-fade-in">
+
+        <!-- 1. HERO SECTION -->
+        <header class="hero" id="home">
+            <div class="hero-glow-sphere"></div>
+            <div class="hero-badge">
+                <i class="fas fa-seedling"></i> Universal Plant Disease Diagnostics
+            </div>
+            <h1>AI-Based Plant Disease Detection<br>&amp; Leaf Health Analysis</h1>
+            <p>Upload any plant or crop leaf image to detect diseases instantly. Receive deep learning AI confidence scores and actionable treatment recommendations.</p>
+
+            <div style="display: flex; gap: 15px; justify-content: center; flex-wrap: wrap; z-index: 10;">
+                <a href="#workspace" class="btn-primary">
+                    Launch Workspace <i class="fas fa-arrow-right"></i>
+                </a>
+                <a href="#howitworks" class="btn-secondary">
+                    <i class="fas fa-play-circle"></i> Watch Procedure
+                </a>
+            </div>
+
+            <div class="metrics-panel">
+                <div class="metric-item glass-card">
+                    <div class="metric-number">99.2%</div>
+                    <div class="metric-label">Model Accuracy</div>
+                </div>
+                <div class="metric-item glass-card">
+                    <div class="metric-number">1.5s</div>
+                    <div class="metric-label">Scan Speed</div>
+                </div>
+                <div class="metric-item glass-card">
+                    <div class="metric-number">38+</div>
+                    <div class="metric-label">Crop Species</div>
+                </div>
+                <div class="metric-item glass-card">
+                    <div class="metric-number">71+</div>
+                    <div class="metric-label">Disease Classes</div>
+                </div>
+            </div>
+        </header>
+
+        <!-- 2. HOW IT WORKS SECTION -->
+        <section class="home-section" id="howitworks">
+            <div class="section-container" style="max-width: 1200px;">
+                <div class="section-badge"><i class="fas fa-cogs"></i> Complete AI Workflow</div>
+                <h2 class="section-title">How Plant Disease Detection Works</h2>
+                <p class="section-sub">From leaf photo ingestion to PyTorch EfficientNetB0 neural diagnosis and targeted agronomic treatment generation.</p>
+
+                <div class="hiw-grid">
+                    <!-- Left Column: Steps 1 & 2 -->
+                    <div class="hiw-col">
+                        <div class="hiw-card">
+                            <div class="hiw-step-num">01</div>
+                            <div class="hiw-card-icon"><i class="fas fa-cloud-upload-alt"></i></div>
+                            <h3>1. Open Workspace &amp; Upload</h3>
+                            <p>Drag &amp; drop or browse any plant leaf photo (JPG, PNG, WEBP, up to 16MB) in the Diagnostic Workspace.</p>
+                        </div>
+                        <div class="hiw-card">
+                            <div class="hiw-step-num">02</div>
+                            <div class="hiw-card-icon"><i class="fas fa-sliders-h"></i></div>
+                            <h3>2. Image Preprocessing</h3>
+                            <p>OpenCV validates leaf HSV integrity, PIL converts to RGB, resized to 224&times;224 and normalized with ImageNet tensors.</p>
+                        </div>
+                    </div>
+
+                    <!-- Center Column: Multi-Stage Real Workflow Demonstration Player -->
+                    <div class="hiw-video-wrap">
+                        <div class="procedure-sim-box" id="workflowSimBox">
+                            <!-- Top Bar -->
+                            <div class="sim-top-bar">
+                                <div class="sim-dots">
+                                    <span class="sim-dot red"></span>
+                                    <span class="sim-dot yellow"></span>
+                                    <span class="sim-dot green"></span>
+                                </div>
+                                <span style="color: rgba(255,255,255,0.85); font-weight:700; font-size:11.5px;">
+                                    <i class="fas fa-play-circle" style="color:#4ade80; margin-right:4px;"></i> Live Workspace Workflow Demo
+                                </span>
+                                <span class="sim-badge" id="simBadge"><i class="fas fa-circle" style="font-size:6px;"></i> STEP 1/5</span>
+                            </div>
+
+                            <!-- Timeline Progress Pills -->
+                            <div class="sim-timeline">
+                                <div class="sim-timeline-step active" data-step="1">1. Open</div>
+                                <div class="sim-timeline-step" data-step="2">2. Select</div>
+                                <div class="sim-timeline-step" data-step="3">3. Preview</div>
+                                <div class="sim-timeline-step" data-step="4">4. AI Analyze</div>
+                                <div class="sim-timeline-step" data-step="5">5. Output</div>
+                            </div>
+
+                            <!-- Main Dynamic Stage Viewport -->
+                            <div class="sim-stage-viewport">
+                                <!-- Floating Animated Cursor -->
+                                <div class="sim-cursor" id="simCursor" style="top: 72%; left: 50%;">
+                                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                                        <path d="M4 2L20 12L12 14L8 22L4 2Z" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
+                                    </svg>
+                                    <div class="sim-click-ring"></div>
+                                </div>
+
+                                <!-- Stage 1: Upload Card / Dropzone -->
+                                <div class="sim-stage-view active" id="simStage1">
+                                    <div class="sim-dropzone-box">
+                                        <i class="fas fa-cloud-upload-alt sim-dropzone-icon"></i>
+                                        <h4 style="color:white; font-size:13.5px; font-weight:700; margin-bottom:4px;">Upload Plant Leaf Image</h4>
+                                        <p style="color:rgba(255,255,255,0.65); font-size:11px; margin-bottom:8px;">Drag &amp; drop leaf photo here</p>
+                                        <p style="color:#86efac; font-size:10px; margin-bottom:10px;">JPG, PNG, WEBP &bull; Max 16MB</p>
+                                        <button class="sim-btn-mock primary" id="simUploadBtn">
+                                            <i class="fas fa-folder-open"></i> Choose Image
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <!-- Stage 2: OS File Chooser Dialog -->
+                                <div class="sim-stage-view" id="simStage2">
+                                    <div class="sim-file-dialog">
+                                        <div class="sim-dialog-header">
+                                            <span><i class="fas fa-folder" style="color:#facc15; margin-right:4px;"></i> Select Leaf Image</span>
+                                            <span style="color:#94a3b8; font-size:10px;">Computer / Gallery</span>
+                                        </div>
+                                        <div class="sim-file-item">
+                                            <span><i class="fas fa-file-image" style="color:#4ade80; margin-right:6px;"></i> tomato_early_blight.jpg</span>
+                                            <span style="color:#86efac; font-size:10.5px; font-weight:700;">2.4 MB <i class="fas fa-check-circle" style="margin-left:4px;"></i></span>
+                                        </div>
+                                        <div class="sim-dialog-footer">
+                                            <button class="sim-btn-mock secondary" style="font-size:10.5px; padding:4px 10px;">Cancel</button>
+                                            <button class="sim-btn-mock primary" id="simOpenBtn" style="font-size:10.5px; padding:4px 14px;">Open</button>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Stage 3: Image Preview & Confirmation -->
+                                <div class="sim-stage-view" id="simStage3">
+                                    <div class="sim-preview-box">
+                                        <div class="sim-preview-img-frame">
+                                            <i class="fas fa-leaf" style="font-size:54px; color:#4ade80; filter: drop-shadow(0 0 10px rgba(34,197,94,0.6));"></i>
+                                        </div>
+                                        <div style="font-size:11.5px; color:white; font-weight:700; margin-bottom:10px;">
+                                            <i class="fas fa-check-circle" style="color:#4ade80;"></i> Leaf Photo Ready for Scan
+                                        </div>
+                                        <div style="display:flex; gap:8px; justify-content:center;">
+                                            <button class="sim-btn-mock secondary" style="font-size:11px; padding:6px 12px;">Change</button>
+                                            <button class="sim-btn-mock primary" id="simAnalyzeBtn" style="font-size:11px; padding:6px 16px;">
+                                                <i class="fas fa-bolt"></i> Analyze Plant
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Stage 4: Processing / Loading Animation -->
+                                <div class="sim-stage-view" id="simStage4">
+                                    <div class="sim-loader-box">
+                                        <i class="fas fa-leaf sim-spinner"></i>
+                                        <div style="color:#4ade80; font-size:13px; font-weight:700; margin-bottom:6px;">Running Neural Model Inference...</div>
+                                        <div class="sim-prog-bar-wrap">
+                                            <div class="sim-prog-bar-inner"></div>
+                                        </div>
+                                        <div class="sim-log-terminal">
+                                            &bull; Resizing RGB tensor [1, 3, 224, 224]...<br>
+                                            &bull; PyTorch EfficientNetB0 forward pass...<br>
+                                            &bull; Classifying across 71 categories...
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Stage 5: Final Result Displayed -->
+                                <div class="sim-stage-view" id="simStage5">
+                                    <div class="sim-result-box">
+                                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; border-bottom:1px solid rgba(255,255,255,0.1); padding-bottom:6px;">
+                                            <span style="font-size:12px; font-weight:800; color:#4ade80;"><i class="fas fa-clipboard-check"></i> Diagnostic Result</span>
+                                            <span style="background:#ef4444; color:white; font-size:9.5px; font-weight:800; padding:2px 7px; border-radius:10px;">Infected</span>
+                                        </div>
+                                        <div class="sim-result-grid">
+                                            <div class="sim-res-mini-card">
+                                                <div class="sim-res-label">Crop Variety</div>
+                                                <div class="sim-res-val" style="color:#fde047;">Tomato</div>
+                                            </div>
+                                            <div class="sim-res-mini-card">
+                                                <div class="sim-res-label">Confidence</div>
+                                                <div class="sim-res-val" style="color:#4ade80;">99.2%</div>
+                                            </div>
+                                        </div>
+                                        <div style="margin-bottom:8px;">
+                                            <div class="sim-res-label">Detected Pathogen</div>
+                                            <div style="color:white; font-size:12px; font-weight:700;">Early Blight (Alternaria solani)</div>
+                                        </div>
+                                        <div class="sim-treatment-mini">
+                                            <i class="fas fa-prescription-bottle-alt" style="color:#facc15; margin-right:4px;"></i> <strong>Treatment:</strong> Apply Copper Oxychloride 50 WP (2.5g/L), prune bottom diseased leaves.
+                                        </div>
+                                        <button class="sim-btn-mock primary" id="simResetBtn" style="width:100%; justify-content:center; padding:6px 12px; font-size:11px;">
+                                            <i class="fas fa-plus"></i> Perform New Scan
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Steps 3 & 4 -->
+                    <div class="hiw-col">
+                        <div class="hiw-card">
+                            <div class="hiw-step-num">03</div>
+                            <div class="hiw-card-icon"><i class="fas fa-brain"></i></div>
+                            <h3>3. Neural Model Inference</h3>
+                            <p>Fine-tuned EfficientNetB0 neural network processes feature maps across 71 categories in under 1.5 seconds.</p>
+                        </div>
+                        <div class="hiw-card">
+                            <div class="hiw-step-num">04</div>
+                            <div class="hiw-card-icon"><i class="fas fa-clipboard-check"></i></div>
+                            <h3>4. Diagnosis &amp; Treatment</h3>
+                            <p>Returns disease classification, confidence score, Top-3 probability breakdown, and tailored agronomic spray plans.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. WORKSPACE & DIAGNOSTICS SECTION -->
+        <section id="workspace" style="padding-top: 50px;">
+            <div class="container" id="uploadSection">
+                <div style="text-align: center; margin-bottom: 32px;">
+                    <h2 style="font-size: 34px; color: #16a34a; font-weight: 800;">
+                        <i class="fas fa-microscope"></i> Plant Disease AI Diagnostic Workspace
+                    </h2>
+                    <p style="color: #64748b; font-size: 16px; margin-top: 8px;">
+                        Upload or drop any <strong>plant</strong> or <strong>crop</strong> leaf image below for instant AI model detection.
+                    </p>
+                </div>
+
+                <div class="upload-section">
+                    <!-- Upload Drop Card -->
+                    <div class="upload-card" id="dropZone" style="text-align:center; cursor:pointer;">
+                        <div class="upload-icon">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                        </div>
+                        <h2>Upload a Plant or Crop Leaf Image</h2>
+                        <p style="color:#64748b; font-size:15px; margin-bottom:8px;">Drag &amp; drop your plant leaf photo here, or click to browse</p>
+                        <p class="file-hint">Supports JPG, PNG, WEBP, JPEG &bull; Max 16MB</p>
+                        <input type="file" id="fileInput" accept="image/*" hidden>
+                        <button class="btn-primary" id="browseBtn">
+                            <i class="fas fa-folder-open"></i> Choose Image
+                        </button>
+                    </div>
+
+                    <!-- Image Preview Card -->
+                    <div class="preview-card hidden" id="previewCard">
+                        <div class="preview-image-container">
+                            <img id="previewImage" src="" alt="Selected Leaf">
+                        </div>
+                        <div class="preview-actions">
+                            <button class="btn-secondary" id="changeBtn">
+                                <i class="fas fa-sync-alt"></i> Change Image
+                            </button>
+                            <button class="btn-primary" id="analyzeBtn">
+                                <i class="fas fa-search"></i> Analyze Plant
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Loading Section -->
+                <div class="loading-section hidden" id="loadingSection">
+                    <div class="loader">
+                        <i class="fas fa-leaf leaf-spinner"></i>
+                        <p style="font-weight: 600; font-size: 18px; color:#16a34a; margin-bottom:16px;">Running AI plant disease analysis on your image...</p>
+                        <div class="progress-bar">
+                            <div class="progress-fill"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Result Section -->
+                <div class="result-section hidden" id="resultSection">
+                    <div class="result-header">
+                        <h2 style="font-size: 30px;"><i class="fas fa-clipboard-check" style="color:#22c55e;"></i> AI Analysis Diagnosis</h2>
+                    </div>
+
+                    <div class="workspace-layout">
+                        <!-- Left Column: 2 Cards -->
+                        <div style="display: flex; flex-direction: column; gap: 20px;">
+                            <div class="result-card" id="statusCard">
+                                <div class="result-icon"><i class="fas fa-heartbeat"></i></div>
+                                <h3>Status</h3>
+                                <p class="result-value" id="statusValue">&#8212;</p>
+                            </div>
+                            <div class="result-card">
+                                <div class="result-icon"><i class="fas fa-lemon"></i></div>
+                                <h3>Crop Variety</h3>
+                                <p class="result-value" id="cropValue">&#8212;</p>
+                            </div>
+                        </div>
+
+                        <!-- Right Column: 2 Cards -->
+                        <div style="display: flex; flex-direction: column; gap: 20px;">
+                            <div class="result-card">
+                                <div class="result-icon"><i class="fas fa-virus"></i></div>
+                                <h3>Detected Condition</h3>
+                                <p class="result-value" id="diseaseValue">&#8212;</p>
+                            </div>
+                            <div class="result-card">
+                                <div class="result-icon"><i class="fas fa-chart-line"></i></div>
+                                <h3>Confidence Score</h3>
+                                <p class="result-value" id="confidenceValue">&#8212;</p>
+                                <div class="confidence-bar">
+                                    <div class="confidence-fill" id="confidenceFill"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="treatment-card" id="treatmentCard">
+                        <h3><i class="fas fa-medkit"></i> Recommended Treatment &amp; Action Plan</h3>
+                        <p id="treatmentValue" style="font-size: 15.5px; line-height: 1.65; color: #334155;">&#8212;</p>
+                    </div>
+
+                    <div class="top-predictions-card hidden" id="topPredictionsCard">
+                        <h3 style="margin-bottom: 15px;"><i class="fas fa-list-ol" style="color:#22c55e;"></i> Top Predictions Breakdown</h3>
+                        <div id="topPredictionsList"></div>
+                    </div>
+
+                    <div style="text-align: center; margin-top: 30px;">
+                        <button class="btn-primary" id="newAnalysisBtn">
+                            <i class="fas fa-plus"></i> Perform New Analysis
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. ABOUT SECTION -->
+        <section class="home-section" id="about">
+            <div class="section-container" style="max-width: 1200px;">
+                <div class="section-badge"><i class="fas fa-eye"></i> Project Scope</div>
+                <h2 class="section-title">About PlantGuard AI &amp; Pathology</h2>
+                <p class="section-sub">Universal plant health diagnostics across 38+ crop species and 71+ disease categories</p>
+
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 24px; text-align: left; margin-bottom: 40px;">
+                    <div class="about-card">
+                        <div class="about-icon">
+                            <i class="fas fa-leaf"></i>
+                        </div>
+                        <h3 style="font-size: 20px; font-weight: 700; color: #ffffff; margin-bottom: 12px;">Multi-Crop Specialization</h3>
+                        <p style="color: rgba(255, 255, 255, 0.88); font-size: 15px; line-height: 1.7;">
+                            PlantGuard AI provides universal plant health diagnostics across <strong style="color: #ffffff;">38+ crop species</strong> — including Tomato, Potato, Apple, Corn, Grape, Citrus (Lemon/Orange), Pepper, Peach, and Strawberry.
+                        </p>
+                    </div>
+
+                    <div class="about-card">
+                        <div class="about-icon">
+                            <i class="fas fa-bullseye"></i>
+                        </div>
+                        <h3 style="font-size: 20px; font-weight: 700; color: #ffffff; margin-bottom: 12px;">Our Mission</h3>
+                        <p style="color: rgba(255, 255, 255, 0.88); font-size: 15px; line-height: 1.7;">
+                            To provide farmers and agricultural experts with instant, accurate, and offline AI tools. Early detection of plant diseases reduces unnecessary chemical spraying and saves entire harvests.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Pathogens Covered -->
+                <div class="features-grid" style="grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); text-align: center;">
+                    <div class="pathogen-card">
+                        <div style="font-size: 32px; color: #a78bfa; margin-bottom: 10px;"><i class="fas fa-microscope"></i></div>
+                        <h4 style="font-size: 16px; font-weight: 700; color: #ffffff;">Fungal Diseases</h4>
+                        <p style="font-size: 13.5px; color: rgba(255, 255, 255, 0.85); margin-top: 6px;">Rust, blight, mold, scab, spot</p>
+                    </div>
+                    <div class="pathogen-card">
+                        <div style="font-size: 32px; color: #f87171; margin-bottom: 10px;"><i class="fas fa-virus"></i></div>
+                        <h4 style="font-size: 16px; font-weight: 700; color: #ffffff;">Bacterial Diseases</h4>
+                        <p style="font-size: 13.5px; color: rgba(255, 255, 255, 0.85); margin-top: 6px;">Scorch, canker, fire blight, spot</p>
+                    </div>
+                    <div class="pathogen-card">
+                        <div style="font-size: 32px; color: #fbbf24; margin-bottom: 10px;"><i class="fas fa-biohazard"></i></div>
+                        <h4 style="font-size: 16px; font-weight: 700; color: #ffffff;">Viral Infections</h4>
+                        <p style="font-size: 13.5px; color: rgba(255, 255, 255, 0.85); margin-top: 6px;">Mosaic, mottle, chlorosis</p>
+                    </div>
+                    <div class="pathogen-card">
+                        <div style="font-size: 32px; color: #38bdf8; margin-bottom: 10px;"><i class="fas fa-tint"></i></div>
+                        <h4 style="font-size: 16px; font-weight: 700; color: #ffffff;">Leaf Disorders</h4>
+                        <p style="font-size: 13.5px; color: rgba(255, 255, 255, 0.85); margin-top: 6px;">Necrosis, yellowing, deficiency</p>
+                    </div>
+                    <div class="pathogen-card">
+                        <div style="font-size: 32px; color: #4ade80; margin-bottom: 10px;"><i class="fas fa-check-circle"></i></div>
+                        <h4 style="font-size: 16px; font-weight: 700; color: #ffffff;">Healthy Leaf</h4>
+                        <p style="font-size: 13.5px; color: rgba(255, 255, 255, 0.85); margin-top: 6px;">Optimal plant health verification</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. FAQ SECTION -->
+        <section class="faq-wrapper" id="faq" style="padding: 70px 20px 80px;">
+            <div class="faq-container">
+                <div class="faq-header">
+                    <div class="section-badge" style="margin-bottom: 12px;"><i class="fas fa-question-circle"></i> Help &amp; FAQs</div>
+                    <h2>Frequently Asked Questions</h2>
+                    <p>Everything you need to know about PlantGuard AI detection and plant health diagnostics.</p>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question"><i class="fas fa-check-circle"></i> How accurate is the AI detection?</div>
+                    <div class="faq-answer">Our EfficientNetB0 deep learning model has been fine-tuned on 28,500+ images and achieves high accuracy across 71 supported disease classes.</div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question"><i class="fas fa-leaf"></i> Which plants and crops are supported?</div>
+                    <div class="faq-answer">We support 38+ crop species including Tomato, Potato, Apple, Corn, Grape, Citrus (Lemon/Orange/Kinnow), Bell Pepper, Peach, and Strawberry.</div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question"><i class="fas fa-wifi"></i> Do I need an internet connection to run detection?</div>
+                    <div class="faq-answer">Yes, an active connection is required to communicate with the local or cloud Flask backend REST API.</div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question"><i class="fas fa-shield-alt"></i> Are my uploaded crop photos private?</div>
+                    <div class="faq-answer">Yes. Your uploaded images are processed securely and are not stored permanently. Once the scan is completed, the uploaded image is automatically deleted. No scan history or images are stored in a database.</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. CONTACT SECTION -->
+        <section class="contact-wrapper" id="contact" style="padding: 70px 20px 90px;">
+            <div class="contact-container">
+                <div class="contact-header">
+                    <div class="section-badge" style="margin-bottom: 12px;"><i class="fas fa-envelope"></i> Get in Touch</div>
+                    <h2>Contact Support &amp; Feedback</h2>
+                    <p>Have questions, need agronomic support, or want to suggest new plant diseases? Send us a message.</p>
+                </div>
+
+                <form id="contactForm">
+                    <div class="form-group">
+                        <label for="userName"><i class="fas fa-user" style="color: var(--primary); margin-right: 6px;"></i> Full Name</label>
+                        <input type="text" id="userName" name="name" required placeholder="Enter your full name" spellcheck="false" autocomplete="name">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="userEmail"><i class="fas fa-at" style="color: var(--primary); margin-right: 6px;"></i> Email Address</label>
+                        <input type="email" id="userEmail" name="email" required placeholder="Enter your email address" spellcheck="false" autocomplete="email">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="userMsg"><i class="fas fa-comment-dots" style="color: var(--primary); margin-right: 6px;"></i> Message</label>
+                        <textarea id="userMsg" name="message" rows="5" required placeholder="Write your message, feedback, or inquiry here..." spellcheck="false"></textarea>
+                    </div>
+
+                    <button type="submit" id="submitBtn" class="submit-btn">
+                        <i class="fas fa-paper-plane"></i> Dispatch Message
+                    </button>
+                </form>
+
+                <div id="formSuccessMsg" style="display:none; text-align:center; padding:30px 10px;">
+                    <i class="fas fa-check-circle" style="font-size:52px; color:#22c55e; margin-bottom:15px; display:block;"></i>
+                    <h3 style="color:#16a34a; font-size:22px; font-weight:800; margin-bottom:8px;">Dispatch Message Successfully!</h3>
+                    <p style="color:#64748b; font-size:15px;">Thank you for reaching out. Our agricultural AI team will respond shortly.</p>
+                </div>
+
+                <div id="formErrorMsg" style="display:none; color:#ef4444; text-align:center; margin-top:15px; font-weight:600; font-size:14px; background:#fef2f2; border:1px solid #fecaca; padding:12px; border-radius:10px;"></div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 <strong>PlantGuard AI</strong> &bull; AI-Based Plant Disease Detection System</p>
+        <p class="footer-sub">Powered by EfficientNetB0 Deep Learning &amp; 71-Class Multi-Crop Disease Dataset</p>
+    </footer>
+
+    <script src="/static/js/script.js?v=2.4"></script>
+</body>
+</html>

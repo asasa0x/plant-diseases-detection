@@ -1,0 +1,884 @@
+﻿# PlantGuard AI — Plant Disease Detection System
+## Complete Technical & Architectural Documentation (0 to 100)
+
+---
+
+## 1. Project Introduction & Overview
+
+**PlantGuard AI** is an intelligent, real-time visual plant pathology diagnosis platform engineered to identify crop leaf diseases from standard digital photographs. Powered by a custom-trained deep learning vision model built on the **PyTorch** framework using the **EfficientNetB0** architecture, the platform enables farmers, agricultural researchers, extension officers, agronomists, and home gardeners to diagnose crop infections instantly, determine infection severity, and receive actionable agronomic treatment recommendations.
+
+The application combines a high-performance Python Flask backend REST API with an accessible, modern Single-Page Application (SPA) frontend designed with Vanilla CSS3 (glassmorphism aesthetics) and Vanilla JavaScript (ES6+), requiring zero client-side installation.
+
+---
+
+## 2. Project Purpose & Problem Statement
+
+### 2.1 Project Purpose
+The fundamental purpose of PlantGuard AI is to democratize expert-level plant pathology. By transforming any smartphone or digital camera into a handheld diagnostic tool, growers can identify crop diseases at the earliest biological onset, preventing widespread crop failure, reducing unnecessary pesticide expenditures, and promoting sustainable agricultural practices.
+
+### 2.2 Problem Statement
+Plant diseases caused by fungal, bacterial, and viral pathogens result in global crop yield losses estimated between **20% and 40% annually**, threatening worldwide food security and imposing devastating economic losses on farming communities.
+
+In conventional agriculture, disease identification suffers from critical bottlenecks:
+1. **Human Visual Misdiagnosis:** Symptoms like chlorosis, leaf spots, blights, and mildew often look similar across different pathogen types, leading farmers to apply incorrect chemical treatments.
+2. **Diagnostic Latency:** Sending physical leaf samples to laboratory facilities or waiting for visiting agronomists can take several days to weeks. During this window, contagious pathogens spread across entire fields.
+3. **Overuse of Broad-Spectrum Chemicals:** Due to diagnostic uncertainty, farmers frequently over-apply synthetic fungicides and pesticides, degrading soil ecosystems, contaminating water tables, and driving chemical resistance.
+
+### 2.3 Project Objectives
+* **Instant Diagnostic Feedback:** Deliver sub-second leaf disease identification directly via the browser.
+* **Broad Multi-Crop Coverage:** Support diagnosis across multiple economically vital crop species (Apple, Tomato, Potato, Corn, Grape, Pepper, Strawberry, etc.) in both healthy and diseased states.
+* **Actionable Treatment Plans:** Pair every positive disease diagnosis with tailored chemical and organic remediation steps.
+* **Zero-Friction Accessibility:** Provide a responsive, modern web interface requiring no mobile app installation or account setup.
+* **Stateless Data Privacy:** Process uploaded leaf images strictly in memory/temporary buffer during analysis, automatically deleting images with zero permanent database retention.
+
+---
+
+## 3. Technologies Used & Architectural Justification
+
+| Technology | Layer | Role & Justification |
+| :--- | :--- | :--- |
+| **Python 3.10+** | Core Language | Selected for its mature ecosystem in machine learning (PyTorch), image manipulation (OpenCV/PIL), and web serving (Flask). |
+| **PyTorch (v2.x)** | Deep Learning | Provides dynamic computational graphs, GPU/CPU acceleration, and production-ready neural network execution. |
+| **Torchvision** | Vision Library | Supplies pre-trained model weights (`efficientnet_b0`) and image transformation pipelines (`transforms.Compose`). |
+| **EfficientNetB0** | Neural Architecture | Utilizes compound scaling (depth, width, resolution) to deliver high classification accuracy with only ~5.3M parameters, making it fast and lightweight for real-time CPU/GPU inference. |
+| **OpenCV (cv2) & PIL** | Computer Vision | Handles image decoding, RGB color space standardization, format validation, and array transformations. |
+| **Flask (WSGI)** | Web Backend | Lightweight micro-framework providing REST API routing (`/api/predict`), static asset delivery, and CORS management with minimal overhead compared to heavy frameworks like Django. |
+| **Werkzeug** | Backend Utilities | Provides secure file upload handling (`secure_filename`) and HTTP request parsing. |
+| **HTML5** | Frontend Structure | Semantic, accessible markup structured for single-page and modular multi-page presentation. |
+| **Vanilla CSS3** | Frontend Styling | Custom-built design system incorporating glassmorphism, CSS root variables (`:root`), glowing accents, micro-animations, and responsive flex/grid layouts without third-party CSS framework dependencies. |
+| **Vanilla JavaScript (ES6+)** | Frontend Controller | Lightweight asynchronous controller managing drag-and-drop file ingestion, instant `FileReader` image previews, asynchronous `fetch()` calls, dynamic DOM updates, and toast notifications. |
+| **Font Awesome 6.5** | Iconography | Provides crisp vector icons for navigation, metrics, buttons, and status indicators. |
+
+---
+
+## 4. Complete User & System Workflow (0 to 100)
+
+The operational journey from a user opening the application to viewing the final diagnosis follows an 8-step pipeline:
+
+```
+[User Opens Website] 
+         │
+         ▼
+[Navigates to Diagnostic Workspace]
+         │
+         ▼
+[Uploads / Drops Leaf Image] ───► (Client-Side Size & MIME Validation)
+         │
+         ▼
+[Instant Local Image Preview] (FileReader API)
+         │
+         ▼
+[Clicks "Analyze Plant"] ──────► (UI Loading Animation & Progress Bar)
+         │
+         ▼
+[HTTP POST /api/predict] ──────► (Multipart FormData Transmission)
+         │
+         ▼
+[Backend Tensor Preprocessing] ─► (OpenCV/PIL -> 224x224 Resize -> ImageNet Normalization)
+         │
+         ▼
+[PyTorch Model Inference] ─────► (Forward Pass -> Softmax Probabilities -> Top 3 Extraction)
+         │
+         ▼
+[JSON Response Returned] ──────► (Crop, Disease, Status, Confidence %, Treatment Plan)
+         │
+         ▼
+[Dynamic UI Result Rendered] ──► (Status Badge, Animated Meter, Agronomic Guidance)
+```
+
+### Detailed Step-by-Step Breakdown:
+1. **Open Website:** The user accesses `http://127.0.0.1:5000/`. The client loads the single-page interface with smooth scrolling and navigation.
+2. **Access Workspace:** The user clicks or scrolls to the diagnostic Workspace section featuring a modern drag-and-drop card.
+3. **Upload / Select Image:** The user drops a leaf image or clicks "Choose Image". JavaScript validates that the file is an image (`.jpg`, `.jpeg`, `.png`, `.webp`, `.bmp`) and is under the 16MB threshold.
+4. **Image Preview:** JavaScript's `FileReader` API reads the file locally into a base64 DataURL, displaying an immediate visual preview card with "Change Image" and "Analyze Plant" options.
+5. **Process / Analyze:** Clicking "Analyze Plant" triggers the scanning animation with an active progress bar while dispatching an asynchronous `fetch()` request.
+6. **Backend Communication:** The image is sent to `/api/predict` via `FormData`. Flask validates the file extension and buffers the image.
+7. **AI Model Processing:** `PlantDiseaseEngine.analyze_leaf()` passes the image through PIL and Torchvision transforms (resizing to 224x224 and normalizing with ImageNet mean `[0.485, 0.456, 0.406]` and std `[0.229, 0.224, 0.225]`). A tensor of shape `(1, 3, 224, 224)` enters the EfficientNetB0 network.
+8. **Prediction & Probability Calculation:** A forward pass produces logits, which are converted to probabilities via `torch.nn.functional.softmax()`. `torch.topk()` extracts the top 3 predictions. Class labels are parsed into crop name, disease name, and health status (`Healthy` or `Infected`).
+9. **Final Output Display:** The backend returns a structured JSON payload. The frontend updates the result card, animates the confidence score bar, shows the top-3 ranking breakdown, and displays the specific chemical/organic treatment recommendation.
+
+---
+
+## 5. Complete File-by-File Breakdown
+
+### 5.1 Backend Files
+
+#### File: `app.py`
+* **Location:** `backend/app.py`
+* **Purpose:** Primary Flask web application entrypoint and REST API controller.
+* **What it does:**
+  * Initializes the Flask application with configured template and static paths.
+  * Sets the maximum upload limit (`16MB`) and defines allowed image extensions (`png`, `jpg`, `jpeg`, `webp`, `bmp`).
+  * Injects CORS headers on all outgoing responses to enable seamless API communication.
+  * Defines HTML page routes (`/`, `/home`, `/about`, `/howitworks`, `/workspace`, `/faq`, `/contact`).
+  * Exposes API endpoints:
+    * `POST /api/predict`: Handles image uploads, calls `PlantDiseaseEngine.analyze_leaf()`, and returns diagnostic JSON.
+    * `POST /api/contact`: Accepts user feedback and contact form submissions.
+    * `GET /api/stats`: Returns aggregated platform metrics for UI counters.
+* **How it connects:** Serves the frontend templates from `frontend/templates/`, delivers static CSS/JS from `frontend/static/`, and calls `backend/model_engine.py` for AI inference.
+
+#### File: `model_engine.py`
+* **Location:** `backend/model_engine.py`
+* **Purpose:** Core deep learning inference and computer vision engine.
+* **What it does:**
+  * Defines the `PlantDiseaseEngine` class and `ModelNotAvailableError` exception.
+  * Dynamically detects whether a CUDA GPU or CPU device is available (`torch.device`).
+  * Loads class category mappings from `backend/models/class_names.json`.
+  * Instantiates the `efficientnet_b0` architecture, replaces the classifier linear layer to match the category count, and loads weights from `backend/models/plantguard_efficientnet.pth`.
+  * Implements `preprocess_image()`: loads the image via OpenCV, converts to RGB via PIL, applies 224x224 resize and standard normalization transforms, and returns a batch tensor.
+  * Implements `analyze_leaf()`: executes `model(tensor)` under `torch.no_grad()`, applies softmax, extracts top-3 predictions via `torch.topk`, parses class strings (e.g. `Tomato___Early_blight` -> Crop: Tomato, Disease: Early blight, Status: Infected), and assigns tailored treatment advice.
+* **How it connects:** Imported and invoked directly by `backend/app.py` inside the `/api/predict` route handler.
+
+#### File: `train_model.py`
+* **Location:** `backend/train_model.py`
+* **Purpose:** PyTorch training and fine-tuning pipeline for the plant disease neural network.
+* **What it does:**
+  * Scans training and validation subdirectories inside `backend/dataset/`.
+  * Automatically discovers dataset classes and exports `class_names.json`.
+  * Configures data augmentation pipelines (`RandomResizedCrop`, `RandomHorizontalFlip`, normalization).
+  * Sets up PyTorch `DataLoader` instances with batch size 32 and multi-worker loading.
+  * Loads pretrained ImageNet weights for `efficientnet_b0`, freezes base feature extractor parameters, and attaches a new classification head `nn.Linear(1280, num_classes)`.
+  * Executes the training loop using `nn.CrossEntropyLoss()` and the `optim.Adam` optimizer.
+  * Evaluates validation loss and accuracy after each epoch, saving the checkpoint with the highest validation accuracy to `backend/models/plantguard_efficientnet.pth`.
+* **How it connects:** Generates the trained weights (`.pth`) and class mapping (`.json`) loaded by `backend/model_engine.py`.
+
+#### File: `run.py`
+* **Location:** `backend/run.py`
+* **Purpose:** Python application launcher script.
+* **What it does:** Ensures the project root is in `sys.path`, imports the Flask `app` object from `backend.app`, and starts the WSGI server on `http://127.0.0.1:5000`.
+* **How it connects:** Entrypoint executed by the developer or batch script to start the backend.
+
+#### File: `run.bat`
+* **Location:** `backend/run.bat`
+* **Purpose:** Windows batch execution script.
+* **What it does:** Launches `backend/run.py` in the Windows command prompt with a single click.
+* **How it connects:** Automates launching `backend/run.py`.
+
+#### File: `train.bat`
+* **Location:** `backend/train.bat`
+* **Purpose:** Windows training batch script.
+* **What it does:** Launches `backend/train_model.py` to initiate dataset training.
+* **How it connects:** Automates launching `backend/train_model.py`.
+
+#### File: `requirements.txt`
+* **Location:** `backend/requirements.txt`
+* **Purpose:** Python dependency specification.
+* **What it does:** Lists all required pip packages: `Flask`, `Werkzeug`, `torch`, `torchvision`, `opencv-python`, `Pillow`, `numpy`.
+* **How it connects:** Used by `pip install -r backend/requirements.txt` to install the runtime environment.
+
+---
+
+### 5.2 Frontend Files
+
+#### File: `index.html`
+* **Location:** `frontend/templates/index.html`
+* **Purpose:** Master Single-Page Application (SPA) template.
+* **What it does:** Unifies all frontend sections (Header Navigation, Hero, Overview, Features, Workspace, How It Works, FAQ, and Contact) into a high-performance single-page layout with in-page anchor scrolling.
+* **How it connects:** Served by Flask at `/` or `/index`. Links to `frontend/static/css/style.css` and loads `frontend/static/js/script.js`.
+
+#### File: `home.html`
+* **Location:** `frontend/templates/home.html`
+* **Purpose:** Modular home landing page template.
+* **What it does:** Contains the hero section, platform metric counters, live workflow simulation player, and quick action CTA buttons.
+* **How it connects:** Rendered directly via `/home` or aggregated into `index.html`.
+
+#### File: `about.html`
+* **Location:** `frontend/templates/about.html`
+* **Purpose:** Modular about and architecture section template.
+* **What it does:** Displays a 4-card horizontal desktop grid detailing project background, EfficientNetB0 AI architecture, OpenCV image processing, and agricultural benefits.
+* **How it connects:** Rendered directly via `/about` or aggregated into `index.html`.
+
+#### File: `howitworks.html`
+* **Location:** `frontend/templates/howitworks.html`
+* **Purpose:** Modular workflow guide template.
+* **What it does:** Educational step-by-step visual breakdown explaining image selection, AI model inference, and agronomic treatment generation.
+* **How it connects:** Rendered directly via `/howitworks` or aggregated into `index.html`.
+
+#### File: `faq.html`
+* **Location:** `frontend/templates/faq.html`
+* **Purpose:** Modular frequently asked questions template.
+* **What it does:** Provides high-contrast, readable answers explaining supported crops, model confidence, privacy assurances, and recommended leaf photography practices.
+* **How it connects:** Rendered directly via `/faq` or aggregated into `index.html`.
+
+#### File: `contact.html`
+* **Location:** `frontend/templates/contact.html`
+* **Purpose:** Modular contact and feedback form template.
+* **What it does:** Provides a modern form with clean, empty-by-default Name ("Enter your full name") and Email ("Enter your new email") placeholder fields and message text area.
+* **How it connects:** Submits feedback asynchronously to `/api/contact`.
+
+#### File: `workspace.html`
+* **Location:** `frontend/templates/workspace.html`
+* **Purpose:** Dedicated plant disease diagnostic workspace template.
+* **What it does:** Houses the file upload dropzone, image preview card, scanning progress bar indicator, diagnostic result card (Crop, Disease, Status, Confidence Meter), and treatment recommendation card.
+* **How it connects:** Interactive elements are controlled by `frontend/static/js/script.js`.
+
+#### File: `style.css`
+* **Location:** `frontend/static/css/style.css`
+* **Purpose:** Master global stylesheet and design system.
+* **What it does:**
+  * Defines CSS root variables (`:root`) for cohesive dark-theme glassmorphism colors (`--bg-dark`, `--surface`, `--primary`, `--text-main`, `--text-muted`, `--border-color`).
+  * Sets responsive flexbox and grid layouts across all screen sizes.
+  * Implements animated scanning lines, glowing status badges, confidence score progress bars, and toast notification styles.
+* **How it connects:** Included in the `<head>` of all HTML templates.
+
+#### File: `script.js`
+* **Location:** `frontend/static/js/script.js`
+* **Purpose:** Master frontend JavaScript application controller.
+* **What it does:**
+  * Initializes on `DOMContentLoaded` to attach event listeners.
+  * Manages mobile navigation menu toggle and smooth in-page hash scrolling.
+  * Implements `ScrollSpy` to highlight active navbar links during user scrolling.
+  * Controls the drag-and-drop file upload engine with format and 16MB file size validation.
+  * Uses `FileReader` API for instant, local client-side image previews.
+  * Handles asynchronous `fetch()` calls to `/api/predict` with animated progress indicators.
+  * Dynamically renders diagnostic results, animates the confidence gauge, builds the top-3 prediction breakdown, and triggers toast notifications.
+  * Handles the contact form submission to `/api/contact`.
+* **How it connects:** Loaded before `</body>` across all templates; communicates directly with Flask REST endpoints.
+
+#### File: `merge_spa.py`
+* **Location:** `frontend/merge_spa.py`
+* **Purpose:** Frontend build automation script.
+* **What it does:** Reads individual sub-templates (`home.html`, `about.html`, `faq.html`, `contact.html`, `workspace.html`) and compiles them into the master unified `index.html`.
+* **How it connects:** Used during development to keep modular templates and the SPA in sync.
+
+#### File: `update_pages.py`
+* **Location:** `frontend/update_pages.py`
+* **Purpose:** Frontend template synchronization utility.
+* **What it does:** Synchronizes navbar links and shared structural markup across all individual template files.
+* **How it connects:** Automates batch updates across `frontend/templates/*.html`.
+
+---
+
+## 6. Deep Learning & Machine Learning Details
+
+### 6.1 Neural Network Backbone (EfficientNetB0)
+EfficientNetB0 represents a state-of-the-art balance between computational efficiency and classification accuracy. Rather than arbitrarily scaling network depth or width, EfficientNet utilizes a compound scaling method governed by a compound coefficient φ:
+
+- Depth: d = α^φ
+- Width: w = β^φ
+- Resolution: r = γ^φ
+
+The architecture utilizes Mobile Inverted Bottleneck Convolution (MBConv) blocks with depthwise separable convolutions and Squeeze-and-Excitation (SE) optimization, extracting low-level biological textures (lesions, chlorosis, fungal spore patterns) with low memory footprint (~5.3 million parameters).
+
+### 6.2 Transfer Learning & Classification Head
+* **Feature Extractor:** Pretrained ImageNet weights are utilized as the visual feature foundation.
+* **Classification Head:** The original 1,000-class classifier is replaced with:
+  ```python
+  model.classifier[1] = torch.nn.Linear(
+      in_features=model.classifier[1].in_features, # 1280
+      out_features=len(class_names)                # Number of disease classes
+  )
+  ```
+
+### 6.3 Image Preprocessing & Normalization Pipeline
+All input images undergo standardized preprocessing before entering the tensor pipeline:
+```python
+transforms.Compose([
+    transforms.Resize((224, 224)),
+    transforms.ToTensor(),
+    transforms.Normalize(
+        mean=[0.485, 0.456, 0.406],
+        std=[0.229, 0.224, 0.225]
+    )
+])
+```
+
+---
+
+## 7. Backend REST API Specifications
+
+### 7.1 POST `/api/predict`
+* **Description:** Analyzes an uploaded plant leaf image and returns the disease diagnosis.
+* **Request Content-Type:** `multipart/form-data`
+* **Request Parameters:** `file` or `fileInput` (Binary image file)
+* **Response Status Codes:**
+  * `200 OK`: Successful analysis.
+  * `400 Bad Request`: Missing file or invalid file extension.
+  * `503 Service Unavailable`: AI model weights not loaded or uninitialized.
+  * `500 Internal Server Error`: Server-side processing exception.
+* **Sample JSON Response:**
+```json
+{
+  "success": true,
+  "data": {
+    "crop": "Tomato",
+    "disease": "Early blight",
+    "status": "Infected",
+    "confidence": 98.4,
+    "treatment": "Apply appropriate fungicide or bactericide for Early blight in Tomato. Remove and destroy infected leaves to prevent spread.",
+    "top_predictions": [
+      { "crop": "Tomato", "disease": "Early blight", "status": "Infected", "confidence": 98.4 },
+      { "crop": "Tomato", "disease": "Late blight",  "status": "Infected", "confidence": 1.2  },
+      { "crop": "Tomato", "disease": "healthy",      "status": "Healthy",  "confidence": 0.4  }
+    ]
+  },
+  "image_path": "/static/uploads/20260823_tomato.jpg"
+}
+```
+
+### 7.2 POST `/api/contact`
+* **Description:** Receives user inquiries and feedback submissions.
+* **Request Content-Type:** `application/json` or `application/x-www-form-urlencoded`
+* **Request Parameters:** `name`, `email`, `message`
+* **Sample JSON Response:**
+```json
+{ "success": true, "message": "Message received." }
+```
+
+### 7.3 GET `/api/stats`
+* **Description:** Returns aggregate platform metrics for landing page counters.
+* **Response Status Codes:** `200 OK`
+* **Sample JSON Response:**
+```json
+{
+  "success": true,
+  "stats": {
+    "total_scans": 10500,
+    "healthy_scans": 4200,
+    "infected_scans": 6300
+  }
+}
+```
+
+---
+
+## 8. Data Privacy & Security Policy
+
+PlantGuard AI is engineered under a **strict stateless privacy architecture**:
+* **No Database Retention:** Uploaded leaf images are processed locally in memory/temporary upload buffer during inference and are automatically deleted.
+* **No Scan History Logging:** The application does not store historical scan logs or user photographs in a persistent database.
+* **Zero External Cloud Dependencies:** All AI model inferences occur locally within the server environment without sending user images to third-party vision APIs.
+
+---
+
+## 9. Installation, Setup & Execution Guide
+
+### 9.1 Prerequisites
+* Python 3.10, 3.11, or 3.12 (64-bit).
+* Windows, macOS, or Linux operating system.
+* Minimum 4GB RAM (8GB recommended).
+
+### 9.2 Step-by-Step Installation
+1. Open a terminal / command prompt in the project root directory:
+   ```bash
+   cd "plant diseases-detection -2 Copy"
+   ```
+2. Install the required Python dependencies:
+   ```bash
+   pip install -r backend/requirements.txt
+   ```
+3. *(Optional)* If training a custom dataset from scratch:
+   ```bash
+   python backend/train_model.py
+   ```
+4. Start the application server:
+   ```bash
+   python backend/run.py
+   ```
+   *(Or double-click `backend/run.bat` on Windows)*
+5. Open your web browser and navigate to:
+   ```
+   http://127.0.0.1:5000
+   ```
+
+---
+
+## 10. Error Handling & Edge Cases
+
+| Scenario | Layer Handled | Behavior & Resolution |
+| :--- | :--- | :--- |
+| **Invalid File Type** (e.g. `.pdf`, `.exe`) | Client & Server | Client immediately rejects upload with a toast error; server returns `400 Bad Request`. |
+| **File Exceeds 16MB** | Client & Server | Client alerts user before upload; Flask enforces `MAX_CONTENT_LENGTH = 16 * 1024 * 1024`. |
+| **Model Weights Missing** | Server | Backend catches missing `.pth` file and raises `ModelNotAvailableError` returning `503 Service Unavailable`. |
+| **Server Offline / Unreachable** | Client | Frontend `fetch().catch()` catches network failure and displays an informative toast instructing the user to check server status at `http://127.0.0.1:5000`. |
+| **Corrupted Image File** | Server | OpenCV `cv2.imread()` returns `None`, raising a `ValueError("Invalid image.")` handled safely by the API. |
+
+---
+
+## 11. Limitations & Future Scope
+
+### 11.1 Current Limitations
+* **Single-Leaf Focus:** Model accuracy is optimized for photographs centered on a single diseased leaf against a neutral background.
+* **Domain Specificity:** The vision classifier expects agricultural plant leaves; non-plant images will be mapped to the closest visual plant category.
+
+### 11.2 Future Roadmap
+* **Multi-Object Bounding Box Detection:** Integrate YOLOv8/v10 to detect and localize multiple distinct disease lesions across full plant canopies.
+* **Offline WebAssembly (Wasm) Engine:** Compile the PyTorch model to ONNX runtime for zero-server in-browser offline inference on mobile devices.
+* **Epidemiological Mapping:** Incorporate geographical heatmaps to track regional disease outbreaks and alert nearby farmers.
+
+---
+
+## 12. Project Conclusion
+
+PlantGuard AI provides a scientifically sound, computationally efficient, and user-friendly solution for plant disease diagnosis. By uniting deep learning transfer learning (EfficientNetB0) with a modern, zero-installation web interface, the system empowers farmers and plant enthusiasts to detect crop infections early, protect agricultural yields, and adopt sustainable crop management practices.
+
+---
+
+---
+
+# 13. End-User Deployment Guide
+
+> This section is intended for anyone who receives the PlantGuard AI project — whether an examiner, client, colleague, or end user. It provides a complete, step-by-step explanation of **what must be installed on the end user's system** and how to run the application from scratch.
+
+---
+
+### 13.1 Required Software (Pre-requisites)
+
+The following software must be installed on the end user's system before the project can be launched. Each item is a one-time installation.
+
+---
+
+#### ✅ Step 1 — Install Python 3.10 / 3.11 / 3.12 (64-bit)
+
+**Why it is required:** The entire PlantGuard AI backend — including the Flask web server, the AI inference engine, and all supporting utilities — is written in Python. The application cannot run without it.
+
+**Download link:**
+> https://www.python.org/downloads/
+
+**Important during installation:**
+- When the installer opens, check the **"Add Python to PATH"** checkbox at the very bottom of the first screen — this step is critical.
+- Click "Install Now" and allow the installation to complete.
+
+**Verify the installation (open Command Prompt and type):**
+```
+python --version
+```
+Expected output: `Python 3.11.x` (or whichever version was installed)
+
+---
+
+#### ✅ Step 2 — Verify pip (Python Package Manager)
+
+**Why it is required:** `pip` is Python's built-in package installer. It is used to install Flask, PyTorch, and all other required libraries. It ships automatically with Python 3.4 and above.
+
+**Verify pip is available:**
+```
+pip --version
+```
+If an error appears, run:
+```
+python -m ensurepip --upgrade
+```
+
+---
+
+#### ✅ Step 3 — Transfer the Project Folder
+
+The developer must provide the end user with the complete project folder. The expected directory structure is as follows:
+
+```
+PlantGuard-AI/
+├── backend/
+│   ├── app.py
+│   ├── model_engine.py
+│   ├── train_model.py
+│   ├── run.py
+│   ├── run.bat
+│   ├── requirements.txt
+│   └── models/
+│       ├── plantguard_efficientnet.pth   ← (Trained AI model weights — REQUIRED)
+│       └── class_names.json              ← (Disease class labels — REQUIRED)
+├── frontend/
+│   ├── templates/
+│   │   ├── index.html
+│   │   ├── workspace.html
+│   │   └── ... (remaining HTML templates)
+│   └── static/
+│       ├── css/style.css
+│       └── js/script.js
+└── README.md (optional)
+```
+
+> **Critical:** The `backend/models/` directory must contain both `plantguard_efficientnet.pth` (the trained model weights file) and `class_names.json` (the disease label mapping). If either file is missing, the AI engine will not initialize and the server will return a `503 Service Unavailable` error.
+
+**Recommended transfer methods:**
+- USB flash drive, ZIP archive via Google Drive, or any file-sharing platform.
+- If delivered as a ZIP file, the end user must extract it to a known location before proceeding.
+
+---
+
+#### ✅ Step 4 — Install Python Libraries / Dependencies
+
+This step is performed **once only**. Open Command Prompt, navigate to the project root directory, and run:
+
+```bash
+cd "PlantGuard-AI"
+pip install -r backend/requirements.txt
+```
+
+This command installs the following packages automatically:
+
+| Library | Approximate Version | Purpose |
+| :--- | :--- | :--- |
+| `Flask` | 3.x | Web server and REST API routing |
+| `Werkzeug` | 3.x | Secure file upload handling |
+| `torch` | 2.x | PyTorch deep learning inference engine |
+| `torchvision` | 0.18.x | EfficientNetB0 model and image transforms |
+| `opencv-python` | 4.x | Image decoding and computer vision processing |
+| `Pillow` | 10.x | PIL image format handling and conversion |
+| `numpy` | 1.x / 2.x | Numerical array and tensor operations |
+
+> **An active internet connection is required** for the first-time installation. PyTorch is a large package (~800 MB to 2 GB for the CPU version), so the download may take several minutes depending on connection speed.
+
+> **Note — CPU-only installation (recommended for systems without a dedicated GPU):**
+> If the connection is slow or disk space is limited, install the CPU-only build of PyTorch first:
+> ```bash
+> pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+> ```
+> Then install the remaining dependencies:
+> ```bash
+> pip install Flask Werkzeug opencv-python Pillow numpy
+> ```
+
+---
+
+#### ✅ Step 5 — Start the Application Server
+
+**Option A — Windows (double-click method):**
+
+Navigate to the `backend/` folder and double-click `run.bat`. A Command Prompt window will open and the server will start automatically.
+
+**Option B — Manual launch via Command Prompt:**
+
+```bash
+cd "PlantGuard-AI"
+python backend/run.py
+```
+
+**A successful server startup produces output similar to:**
+```
+ * Running on http://127.0.0.1:5000
+ * Press CTRL+C to quit
+```
+
+---
+
+#### ✅ Step 6 — Open the Application in a Web Browser
+
+While the server is running, open any modern web browser and navigate to:
+
+```
+http://127.0.0.1:5000
+```
+
+The PlantGuard AI interface will load and the application is ready for use.
+
+---
+
+### 13.2 Common Errors and Their Solutions
+
+| Error Message | Cause | Solution |
+| :--- | :--- | :--- |
+| `'python' is not recognized as an internal or external command` | Python was not added to the system PATH | Reinstall Python from python.org; tick **"Add Python to PATH"** during setup |
+| `'pip' is not recognized` | pip is not on the system PATH | Use `python -m pip install ...` as an alternative |
+| `ModuleNotFoundError: No module named 'flask'` | Dependencies were not installed | Run `pip install -r backend/requirements.txt` |
+| `503 Service Unavailable` | `.pth` or `.json` file is missing from `backend/models/` | Ensure both model files are present in the `backend/models/` directory |
+| `OSError: [Errno 98] Address already in use` (Port 5000) | Port 5000 is occupied by another application | Close the conflicting application or change the port in `run.py` to `5001` |
+| `FileNotFoundError` on server startup | Command was run from the wrong directory | Run `cd PlantGuard-AI` first, then `python backend/run.py` |
+
+---
+
+### 13.3 Internet Connectivity Requirements
+
+| Scenario | Internet Required? |
+| :--- | :--- |
+| First-time library installation (`pip install`) | ✅ Yes |
+| Starting the application server (`python run.py`) | ❌ No |
+| Uploading a leaf image and running AI inference | ❌ No — all processing is fully local |
+| Loading Font Awesome icons in the browser | ✅ Yes — icons are loaded from a CDN; without internet, icons will not render (functionality is unaffected) |
+
+> **Summary:** After the one-time installation, **PlantGuard AI operates entirely offline**. Font Awesome icons are the only CDN-dependent asset; their absence does not affect diagnostic functionality.
+
+---
+
+### 13.4 System Requirements Summary
+
+| Requirement | Minimum | Recommended |
+| :--- | :--- | :--- |
+| **Operating System** | Windows 10 / macOS 11 / Ubuntu 20.04 | Windows 11 / macOS 13+ / Ubuntu 22.04 |
+| **Python Version** | 3.10 (64-bit) | 3.11 (64-bit) |
+| **RAM** | 4 GB | 8 GB or more |
+| **Disk Space** | ~3 GB (libraries + model weights) | ~5 GB (comfortable headroom) |
+| **Processor** | Any modern 64-bit x86 CPU | Multi-core CPU (faster inference) |
+| **GPU** | Optional — application runs on CPU | NVIDIA CUDA-compatible GPU (significantly faster inference) |
+| **Internet Connection** | Required for first-time `pip install` only | Optional after initial setup |
+| **Web Browser** | Chrome 90+ / Firefox 88+ / Edge 90+ | Latest stable release of Chrome or Firefox |
+| **Display Resolution** | 1024 × 768 | 1920 × 1080 or higher |
+
+---
+
+### 13.5 Quick-Start Checklist (Printable Reference for End Users)
+
+```
+PlantGuard AI — Quick-Start Checklist
+=======================================
+
+[ ] 1. Installed Python 3.10+ (64-bit) from python.org
+        Was "Add Python to PATH" checked during installation? (REQUIRED)
+
+[ ] 2. Received and extracted the project folder (if delivered as a ZIP archive)
+
+[ ] 3. Confirmed the following files exist inside backend/models/:
+        [ ] plantguard_efficientnet.pth
+        [ ] class_names.json
+
+[ ] 4. Opened Command Prompt and navigated to the project folder:
+        cd "PlantGuard-AI"
+
+[ ] 5. Installed all dependencies (one-time, requires internet):
+        pip install -r backend/requirements.txt
+
+[ ] 6. Started the application server:
+        python backend/run.py
+        (or double-clicked backend/run.bat on Windows)
+
+[ ] 7. Opened a browser and navigated to:
+        http://127.0.0.1:5000
+
+[ ] 8. Uploaded a leaf image and received a diagnosis successfully ✓
+```
+
+---
+
+### 13.6 Stopping the Application
+
+To shut down the PlantGuard AI server:
+- In the Command Prompt window where the server is running, press **`Ctrl + C`**.
+- Alternatively, simply **close** the Command Prompt window.
+
+> **Note:** Once the server is stopped, `http://127.0.0.1:5000` will become unreachable until `python backend/run.py` is executed again.
+
+---
+
+*Documentation End — PlantGuard AI v1.0*
+
+---
+
+### 13.1 End User ke Liye Zaruri Software (Pre-requisites)
+
+End user ke system par project chalane se pehle neeche diye gaye software install hone chahiye. Yeh ek dafa install hote hain.
+
+---
+
+#### ✅ Step 1 — Python 3.10 / 3.11 / 3.12 Install Karna (64-bit)
+
+**Kyun zaruri hai:** PlantGuard AI ka poora backend (Flask server, AI model, sab kuch) Python mein likha gaya hai. Python ke bina application bilkul nahi chalegi.
+
+**Download link:**
+> https://www.python.org/downloads/
+
+**Installation ke dauran dhyan den:**
+- Installer open karte waqt sabse pehle **"Add Python to PATH"** wala checkbox zaroor tick karen — yeh bohot important hai.
+- "Install Now" par click karen aur installation complete hone den.
+
+**Verify karen (Command Prompt mein):**
+```
+python --version
+```
+Output kuch aisa aana chahiye: `Python 3.11.x`
+
+---
+
+#### ✅ Step 2 — pip (Python Package Manager) Check Karna
+
+**Kyun zaruri hai:** `pip` Python ka built-in package installer hai jisse Flask, PyTorch, aur baqi libraries install hoti hain. Python 3.4+ ke saath yeh automatically aata hai.
+
+**Verify karen:**
+```
+pip --version
+```
+Agar error aaye to yeh command chalayein:
+```
+python -m ensurepip --upgrade
+```
+
+---
+
+#### ✅ Step 3 — Project Folder Transfer Karna
+
+Developer/aap ko end user ko poora project folder dena hoga. Iska structure kuch aisa hoga:
+
+```
+PlantGuard-AI/
+├── backend/
+│   ├── app.py
+│   ├── model_engine.py
+│   ├── train_model.py
+│   ├── run.py
+│   ├── run.bat
+│   ├── requirements.txt
+│   └── models/
+│       ├── plantguard_efficientnet.pth   ← (Trained AI model — ZARURI)
+│       └── class_names.json              ← (Class labels — ZARURI)
+├── frontend/
+│   ├── templates/
+│   │   ├── index.html
+│   │   ├── workspace.html
+│   │   └── ... (baqi HTML files)
+│   └── static/
+│       ├── css/style.css
+│       └── js/script.js
+└── README.md (optional)
+```
+
+> **Ahem baat:** `backend/models/` folder mein `plantguard_efficientnet.pth` (trained model weights) aur `class_names.json` file ZARURI honi chahiye. Agar yeh missing hain to AI kaam nahi karega aur `503 Service Unavailable` error aayega.
+
+**Transfer karne ka tarika:**
+- USB drive, ZIP file, Google Drive, ya WhatsApp (chhote projects ke liye) — kisi bhi zariye se poora folder dein.
+- Agar ZIP mein dein to end user ZIP extract kare.
+
+---
+
+#### ✅ Step 4 — Python Libraries / Dependencies Install Karna
+
+Yeh **ek dafa** karna hoga. Terminal/Command Prompt kholein, project folder mein jaayen, aur yeh command chalayein:
+
+```bash
+cd "PlantGuard-AI"
+pip install -r backend/requirements.txt
+```
+
+**Is command se yeh libraries install hongi:**
+
+| Library | Version (approximate) | Kaam |
+| :--- | :--- | :--- |
+| `Flask` | 3.x | Web server aur API routing |
+| `Werkzeug` | 3.x | File upload security |
+| `torch` | 2.x | PyTorch deep learning engine |
+| `torchvision` | 0.18.x | EfficientNetB0 model aur transforms |
+| `opencv-python` | 4.x | Image decoding aur processing |
+| `Pillow` | 10.x | PIL image format handling |
+| `numpy` | 1.x / 2.x | Numerical array operations |
+
+> **Internet zaruri hai** pehli dafa install ke liye. PyTorch thoda bada package hai (~800MB se 2GB tak CPU version), is liye time lag sakta hai.
+
+> **Note on PyTorch size:** Agar internet slow ho ya size issue ho to CPU-only version install kar sakte hain (jo CPU par chalti hai, GPU ki zarurat nahi):
+> ```bash
+> pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+> ```
+> Uske baad baaki requirements install karen:
+> ```bash
+> pip install Flask Werkzeug opencv-python Pillow numpy
+> ```
+
+---
+
+#### ✅ Step 5 — Application Server Chalana
+
+**Option A — Windows (.bat file double-click karna):**
+
+Sirf `backend/run.bat` file par **double-click** karein. Ek Command Prompt window khulegi aur server start ho jaayega.
+
+**Option B — Command Prompt se manually chalana:**
+
+```bash
+cd "PlantGuard-AI"
+python backend/run.py
+```
+
+**Successful start hone par output kuch aisa dikhega:**
+```
+ * Running on http://127.0.0.1:5000
+ * Press CTRL+C to quit
+```
+
+---
+
+#### ✅ Step 6 — Browser Mein Open Karna
+
+Server chalte rehne ke dauran koi bhi web browser kholein aur yeh address type karein:
+
+```
+http://127.0.0.1:5000
+```
+
+PlantGuard AI ka interface khul jaayega aur application bilkul ready hogi.
+
+---
+
+### 13.2 Common Errors aur Unke Solutions
+
+| Error Message | Wajah | Solution |
+| :--- | :--- | :--- |
+| `python is not recognized` | Python PATH mein add nahi | Python reinstall karein, "Add to PATH" tick karein |
+| `pip is not recognized` | pip PATH mein nahi | `python -m pip install ...` use karein |
+| `ModuleNotFoundError: No module named 'flask'` | `requirements.txt` install nahi hua | `pip install -r backend/requirements.txt` chalayein |
+| `503 Service Unavailable` | `.pth` ya `.json` file missing hai `backend/models/` mein | Trained model files transfer karein |
+| `Address already in use` (Port 5000) | Port 5000 pehle se kisi aur application se occupied hai | Dusri application band karen ya `run.py` mein port 5001 karen |
+| `FileNotFoundError` server start par | Wrong directory mein hain | `cd PlantGuard-AI` karke phir `python backend/run.py` chalayein |
+
+---
+
+### 13.3 Kya Internet Chahiye Application Chalane Ke Liye?
+
+| Scenario | Internet ki Zarurat? |
+| :--- | :--- |
+| Pehli baar libraries install karna (pip install) | ✅ Haan |
+| Application server chalana (python run.py) | ❌ Nahi |
+| Leaf image scan karna / AI inference | ❌ Nahi — sab kuch locally hota hai |
+| Font Awesome icons (browser mein) | ✅ CDN se load hoti hain — offline kaam nahi karein gi |
+
+> **Summary:** Ek dafa install ke baad, **PlantGuard AI bilkul offline chalti hai** (sirf icons CDN se aate hain jo minor aesthetic issue hai, functionality par koi asar nahi).
+
+---
+
+### 13.4 System Requirements Summary (End User ke Liye)
+
+| Requirement | Minimum | Recommended |
+| :--- | :--- | :--- |
+| **Operating System** | Windows 10 / macOS 11 / Ubuntu 20.04 | Windows 11 / macOS 13+ / Ubuntu 22.04 |
+| **Python Version** | 3.10 (64-bit) | 3.11 (64-bit) |
+| **RAM** | 4 GB | 8 GB ya zyada |
+| **Disk Space** | ~3 GB (libraries + model) | ~5 GB (comfortable) |
+| **CPU** | Any modern x86-64 processor | Multi-core (inference faster hogi) |
+| **GPU** | Optional (CPU par chalti hai) | NVIDIA CUDA GPU (faster inference) |
+| **Internet** | Pehli install ke liye zaruri | Baad mein optional |
+| **Web Browser** | Chrome 90+ / Firefox 88+ / Edge 90+ | Latest Chrome ya Firefox |
+| **Screen Resolution** | 1024 × 768 | 1920 × 1080 |
+
+---
+
+### 13.5 Quick Start Checklist (End User ke Liye Print-Ready)
+
+```
+PlantGuard AI — Quick Start Checklist
+======================================
+
+[ ] 1. Python 3.10+ (64-bit) install kiya — python.org se
+        "Add Python to PATH" tick kiya? (ZARURI)
+
+[ ] 2. Project folder receive kiya aur extract kiya (agar ZIP ho)
+
+[ ] 3. backend/models/ folder mein yeh files hain:
+        [ ] plantguard_efficientnet.pth
+        [ ] class_names.json
+
+[ ] 4. Command Prompt kholke project folder mein gaye:
+        cd "PlantGuard-AI"
+
+[ ] 5. Libraries install kiyeen (ek dafa, internet se):
+        pip install -r backend/requirements.txt
+
+[ ] 6. Server chalaya:
+        python backend/run.py
+        (ya backend/run.bat double-click kiya)
+
+[ ] 7. Browser mein khola:
+        http://127.0.0.1:5000
+
+[ ] 8. Leaf image upload ki aur scan kiya ✓
+```
+
+---
+
+### 13.6 Application Band Karna
+
+Application band karne ke liye:
+- Command Prompt window mein **`Ctrl + C`** press karein.
+- Ya simply Command Prompt window **close** kar dein.
+
+> **Note:** Server band hone ke baad `http://127.0.0.1:5000` kaam nahi karega jab tak dobara `python backend/run.py` nahi chalaya jaata.
+
+---
+
+*Documentation End — PlantGuard AI v1.0*

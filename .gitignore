@@ -1,0 +1,82 @@
+# Environment secrets (keep .env.example tracked; never commit real credentials)
+.env
+.env.*
+.env.local
+!.env.example
+
+# Private keys, certificates & local deployment linkage
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+*.jks
+.vercel/
+
+# Python caches, bytecode & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+ENV/
+.pytest_cache/
+.mypy_cache/
+*.egg-info/
+build/
+dist/
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+
+# IDE & editor configuration
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Logs & local database files
+*.log
+*.sqlite
+*.sqlite3
+*.db
+*.db-journal
+
+# Datasets (raw ~6.41 GB & processed ~711 MB — never upload to GitHub)
+backend/dataset/
+backend/dataset_processed/
+dataset_processed.zip
+
+# Private backups & duplicate archives
+baseline_backup/
+dataset_duplicates_backup/
+
+# Local review data
+manual_review_queue/
+
+# Runtime user leaf uploads (may contain camera EXIF / GPS metadata)
+frontend/static/uploads/*
+!frontend/static/uploads/.gitkeep
+
+# Backup / intermediate model checkpoints
+# (Active production inference weights backend/models/plantguard_efficientnet.pth
+#  and backend/models/class_names.json remain eligible for repository tracking.)
+backend/models/*_backup.pth
+backend/models/*_old*.pth
+*.ckpt
+*.pth.tar
+checkpoints/
+
+# Temporary & Office lock files
+*.tmp
+*.bak
+*.orig
+~$*.docx
+~$*.doc
+
+# OS artifacts
+.DS_Store
+Thumbs.db
+Desktop.ini
